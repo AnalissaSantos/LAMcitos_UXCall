@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "roadmap",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-I", "-c", "import os,functools,http.server as h,socketserver as s;s.TCPServer.allow_reuse_address=True;s.TCPServer(('127.0.0.1',int(os.environ.get('PORT','8765'))),functools.partial(h.SimpleHTTPRequestHandler,directory='/private/tmp/claude-502/-Users-usuario--claude-spares-spare-EHoSQs/d812e0ee-04a3-4e75-a31d-52cb2eca07da/scratchpad/site')).serve_forever()"],
+      "port": 8765,
+      "autoPort": true
+    }
+  ]
+}
