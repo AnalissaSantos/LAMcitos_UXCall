@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team LAMcitos · Roadmap Rendilitros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1a15;--muted:#5f6e67;--paper:#f4f6ef;--card:#fff;--line:#dfe7df;
+  --green:#0f6b47;--lime:#c6f36b;--night:#0c1712;--amber:#f2a93b;--red:#e2543b;--blue:#5b82d6;--violet:#8a6fd1;--pink:#d86aa8;
+  --shadow:0 16px 40px rgba(15,40,28,.08);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,.display{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.03em}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+section{padding:60px 0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.06;margin:8px 0 8px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+
+/* reveal al hacer scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* HEADER */
+.top{background:var(--night);color:#fff}
+.top .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;max-width:1180px;margin:auto;gap:14px}
+.team{display:flex;gap:12px;align-items:center}
+.team .logo{width:42px;height:42px;border-radius:13px;background:var(--lime);color:var(--night);display:grid;place-items:center;font:900 20px "Space Grotesk"}
+.team b{font:700 22px "Space Grotesk";letter-spacing:-.02em;display:block;line-height:1}
+.team small{color:#7f998b;font-weight:600;font-size:11px;letter-spacing:.08em}
+.top .right{font-size:11px;font-weight:700;color:#8fa79a;letter-spacing:.08em;text-align:right}
+.hero{background:var(--night);color:#eef6f0;padding:20px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-180px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(198,243,107,.25),transparent 65%)}
+.hero .eyebrow{color:var(--lime)}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1;margin:12px 0 0}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.engines{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.engine{background:#13241c;border:1px solid #24392e;border-radius:18px;padding:16px}
+.wowtag{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--night);background:var(--lime);border-radius:99px;padding:5px 14px;justify-self:start}
+.engine i{font-style:normal;font-size:24px}.engine b{display:block;font:700 17px "Space Grotesk";color:#fff;margin:4px 0 2px}
+.engine p{margin:0;font-size:12px;color:#9fb5a8}
+.plus{align-self:center;font:700 28px "Space Grotesk";color:var(--lime)}
+
+/* TIMELINE NAV */
+.tl{position:sticky;top:0;z-index:30;background:rgba(244,246,239,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tl ol{list-style:none;margin:0 auto;padding:12px 28px 10px;max-width:1180px;display:flex;overflow-x:auto;scrollbar-width:none}
+.node{flex:1 0 96px;text-align:center;position:relative;text-decoration:none;color:var(--muted);padding-top:2px}
+.node:before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.node:first-child:before{display:none}
+.node .dot{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;margin:0 auto 4px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:11px;transition:.3s}
+.node b{display:block;font-size:11px;color:inherit;line-height:1.15}
+.node small{display:block;font-size:10px;font-weight:600;opacity:.75}
+.node.done:before{background:var(--green)}
+.node.done .dot,.node.on .dot{background:var(--green);border-color:var(--green);color:#fff}
+.node.on{color:var(--ink)}.node.on .dot{box-shadow:0 0 0 5px rgba(15,107,71,.18);transform:scale(1.12)}
+.node.on:before{background:var(--green)}
+.node.lock .dot{border-style:dashed;background:var(--paper);color:#8a978f}
+.node.lock.on .dot{background:#e4e9e0;border-color:#8a978f;box-shadow:none}
+
+/* ROADMAP GLOBAL */
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.month{padding:22px;position:relative}
+.month .tag{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 10px;border-radius:99px;display:inline-block}
+.month h3{font:700 30px "Space Grotesk";margin:10px 0 2px}
+.month .theme{color:var(--muted);font-size:13px;margin:0 0 16px}
+.month.m1{border:2px solid var(--green)}.m1 .tag{background:var(--green);color:#fff}
+.month.after{border:2px dashed #b7c3ba;background:#fafbf8;box-shadow:none}.after .tag{background:#e6eae3;color:#5d6b64}
+.icons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic{background:var(--paper);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;font-weight:700;line-height:1.2}
+.ic i{display:block;font-style:normal;font-size:24px;margin-bottom:3px}
+.after .ic{background:#f0f2ed}
+.flag{margin-top:14px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:center}
+.flag span{background:var(--lime);color:var(--night);border-radius:8px;padding:3px 9px}
+.after .flag span{background:#e6eae3;color:#5d6b64}
+.arrow{position:absolute;right:-17px;top:50%;font-size:22px;z-index:2;color:var(--green)}
+
+.road{margin-top:34px;overflow-x:auto}
+.road .in{min-width:900px;padding:18px 20px}
+.rrow{display:grid;grid-template-columns:150px 1fr;align-items:center;margin-bottom:8px}
+.rlabel{font-size:12px;font-weight:800}
+.rgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;position:relative}
+.rgrid.m1bg{background:linear-gradient(90deg,rgba(15,107,71,.09) 33.333%,transparent 0);border-radius:10px}
+.rh{font-size:10px;font-weight:800;text-align:center;color:var(--muted);padding:5px 0;border-radius:8px;background:#f1f4ee}
+.rh.big{background:#dff0e5;color:var(--green);font-size:11px}.rh.big.x{background:#eceee9;color:#6c7a72}
+.bar{border-radius:10px;padding:9px 6px;font-size:11px;font-weight:800;color:#fff;text-align:center;line-height:1.15}
+.c1{background:var(--green)}.c2{background:var(--blue)}.c3{background:var(--violet)}.c4{background:#d98e1f}
+.bar.gh{background:#fff;border:2px dashed currentColor}
+.bar.gh.c1{color:var(--green)}.bar.gh.c2{color:var(--blue)}.bar.gh.c3{color:var(--violet)}.bar.gh.c4{color:#d98e1f}
+.fl{font-size:10px;font-weight:800;color:var(--red);line-height:1.1;white-space:nowrap}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend2 b{display:inline-block;width:16px;height:10px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.legend2 b.gh{border:2px dashed #8a978f;background:#fff}
+
+/* MES 1 ZOOM */
+.zoom{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.wk{padding:20px;border-top:6px solid var(--green);position:relative}
+.wk:nth-child(2){border-top-color:var(--blue)}.wk:nth-child(3){border-top-color:var(--violet)}.wk:nth-child(4){border-top-color:var(--amber)}
+.wk .d{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.wk .big{font-size:38px;margin:6px 0 0;line-height:1}
+.wk h3{font-size:20px;margin:4px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;font-weight:700;background:var(--paper);border-radius:99px;padding:5px 11px}
+.pill.g{background:#f0e9fb;color:#5b3fa6}.pill.p{background:#e6eefb;color:#2f56a8}
+.wk .out{margin-top:14px;font-size:12px;font-weight:800;color:var(--green);display:flex;gap:7px;align-items:center}
+.mini{display:flex;margin-top:12px}.mini span{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-right:-6px;color:#fff;font:700 11px "Space Grotesk";display:grid;place-items:center}
+.mini span.lead{box-shadow:0 0 0 2px var(--lime);z-index:1}
+.hint2{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* HYPE */
+.sneak{display:inline-flex;gap:8px;background:var(--night);color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:99px}
+.hscroll{height:230vh;position:relative;margin-top:14px}
+.stick{position:sticky;top:96px}
+.stick .card{padding:14px 18px}
+.curve{width:100%;height:auto;display:block}
+.caption{display:flex;gap:12px;align-items:baseline;margin:4px 4px 0;min-height:42px}
+.caption b{font:700 18px "Space Grotesk"}.caption span{font-size:13px;color:var(--muted)}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.col h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.col.no h4{color:var(--red)}.col.yes h4{color:var(--green)}
+.idea{border-radius:12px;padding:8px 12px;margin-bottom:6px;opacity:.16;transform:translateY(8px);transition:.45s}
+.idea.show{opacity:1;transform:none}
+.idea b{display:block;font-size:13px}.idea small{color:var(--muted);font-size:11px;line-height:1.3;display:block}
+.no .idea{background:#fdeeea;border:1px solid #f4cfc6}.no .idea b{text-decoration:line-through;text-decoration-color:var(--red)}
+.yes .idea{background:#e9f6ec;border:1px solid #c5e3cd}
+.peekfoot{margin-top:18px;padding:14px 18px;border:1px dashed #b7c3ba;border-radius:14px;font-size:13px;color:var(--muted);background:#fafbf8}
+
+/* SQUAD */
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.face{padding:18px 12px;text-align:center}
+.photo{position:relative;width:min(120px,80%);aspect-ratio:1/1;margin:0 auto;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:700 44px "Space Grotesk";color:rgba(255,255,255,.9)}
+.ctry{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;padding:0}
+.face h3{font-size:20px;margin:12px 0 0}
+.face .r{font-size:12px;font-weight:800;color:var(--green);letter-spacing:.05em;text-transform:uppercase}
+.face .chips{justify-content:center;margin-top:10px}
+.together{margin-top:16px;padding:26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--night);color:#fff;border:none}
+.together .big{font-size:54px}
+.together h3{font-size:clamp(20px,2.6vw,28px);margin:0 0 6px;line-height:1.15}
+.together h3 em{font-style:normal;color:var(--lime)}
+.together p{margin:0;color:#9fb5a8;font-size:13px}
+
+/* CALENDARIO */
+.cal-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.cal{padding:20px}
+.cal h3{font-size:18px;margin:0 0 12px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow span{font-size:10px;font-weight:800;color:var(--muted);text-align:center;letter-spacing:.06em}
+.day{aspect-ratio:1/.9;border-radius:12px;background:var(--paper);padding:5px 6px;font-size:12px;font-weight:700;position:relative;overflow:hidden;color:#7a887f}
+.day.off{background:transparent}
+.day.ev{color:#fff;font-weight:800}
+.day.ev small{display:block;font-size:9px;line-height:1.1;margin-top:2px;font-weight:700;opacity:.95}
+.day.e1{background:var(--green)}.day.e2{background:var(--blue)}.day.e3{background:var(--violet)}
+.day.today{box-shadow:0 0 0 3px var(--lime)}
+.day.past:not(.ev){opacity:.45}
+.agenda{padding:20px}
+.agenda h3{font-size:18px;margin:0 0 12px}
+.ag{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.ag:last-of-type{border:none}
+.ag .sw{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 13px "Space Grotesk";text-align:center;line-height:1}
+.ag b{display:block;font-size:14px}.ag span.s{color:var(--muted);font-size:12px}
+.ag.tbd .sw{background:#fff;color:#7b8a82;border:2px dashed #b7c3ba;font-size:11px}
+
+.flight{margin-top:26px;position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.stop{padding:14px 18px;text-align:center;font-weight:800;font-size:13px}
+.stop small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.stop.dest{background:linear-gradient(135deg,var(--night),#17382a);color:#fff;border:none}
+.stop.dest .big{font:700 clamp(22px,3vw,32px) "Space Grotesk";color:var(--lime);display:block;line-height:1.05}
+.stop.dest small{color:#9fb5a8}
+.track{position:relative;height:50px}
+.track:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #9fb5a8}
+.plane{position:absolute;top:50%;left:0;font-size:34px;transform:translate(-10%,-58%);transition:left 3.6s cubic-bezier(.4,.1,.2,1)}
+.flight.in .plane{left:calc(100% - 38px)}
+.cloud{position:absolute;font-size:18px;opacity:.5}
+
+/* LOCKED */
+.lockgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lk{padding:22px 18px;text-align:center;border:2px dashed #b7c3ba;border-radius:22px;background:repeating-linear-gradient(135deg,#fafbf8,#fafbf8 12px,#f2f5ef 12px,#f2f5ef 24px)}
+.lk .ico{font-size:34px}
+.lk h3{font-size:18px;margin:6px 0}
+.lk .cnt{display:inline-block;background:var(--night);color:var(--lime);font:700 12px "Space Grotesk";border-radius:99px;padding:5px 13px;margin-bottom:10px}
+.lk ul{list-style:none;padding:0;margin:0;font-size:12px;color:var(--muted)}
+.lk li{padding:2px 0}
+.lk .blur{filter:blur(4px);color:#8a978f;font-size:12px;margin-top:8px;user-select:none}
+
+/* FASE 1 */
+#fase1{background:linear-gradient(180deg,#e3f2d6,#f4f6ef 560px);border-top:6px solid var(--green)}
+.f1head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.f1badge{background:var(--night);color:var(--lime);border-radius:18px;padding:12px 20px;font:700 15px "Space Grotesk";text-align:center}
+.f1badge small{display:block;font:600 11px Inter;color:#9fb5a8;margin-top:2px}
+.ftabs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 26px;scroll-margin-top:84px}
+.ft{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:.2s;display:flex;flex-direction:column;gap:5px}
+.ft i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:800 12px "Space Grotesk"}
+.ft b{font-size:13px;line-height:1.15}.ft small{font-size:11px;color:var(--muted);line-height:1.2}
+.ft:hover{border-color:var(--green)}
+.ft.on{background:var(--night);color:#fff;border-color:var(--night);box-shadow:0 10px 24px rgba(12,23,18,.25)}
+.ft.on i{background:var(--lime);color:var(--night)}.ft.on small{color:#9fb5a8}
+.fp{display:none}.fp.on{display:block}
+.draft{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;background:#fff3d6;color:#8a5a12;border:1px dashed #e3c27a;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.fh h3{font-size:26px;margin:2px 0 4px}.fh p{margin:0 0 18px;color:var(--muted);max-width:700px}
+.sh{font:700 18px "Space Grotesk";margin:30px 0 12px}
+.tg{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tg.ok{background:#dcefe5;color:#0f6b47}.tg.warn{background:#fdf0d9;color:#8a5a12}.tg.info{background:#e6eefb;color:#2f56a8}.tg.todo{background:#fff;color:#a8361f;border:1px dashed #e2543b}
+.tg.err{background:#fde6df;color:#a8361f}.tg.lim{background:#fdf0d9;color:#8a5a12}.tg.vac{background:#e6eefb;color:#2f56a8}.tg.reg{background:#f0e9fb;color:#5b3fa6}
+.ps-main{background:var(--night);color:#e7f1ea;padding:28px;border:none}
+.ps-main .lab{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--lime)}
+.ps-main p{font:500 clamp(18px,2.2vw,24px)/1.4 "Space Grotesk";margin:10px 0 0;letter-spacing:-.01em}
+.ps-main b{color:var(--lime);font-weight:700}
+.tri,.evid,.alts,.needs,.tgrid,.ia2,.vp3{display:grid;gap:12px}
+.tri,.evid,.tgrid,.vp3{grid-template-columns:repeat(3,1fr)}
+.needs,.ia2{grid-template-columns:repeat(2,1fr)}
+.alts{grid-template-columns:repeat(3,1fr);gap:10px}
+.tri{margin-top:14px}.tri .card{padding:18px}.tri .em{font-size:26px}.tri b{display:block;font:700 15px "Space Grotesk";margin:4px 0}.tri p{margin:0;font-size:13px;color:var(--muted)}
+.evc{padding:18px;display:flex;flex-direction:column;gap:8px}
+.big2{font:700 34px "Space Grotesk";letter-spacing:-.03em;line-height:1;color:var(--green)}
+.evc p{margin:0;font-size:13px}.evc small{color:var(--muted);font-size:11px;margin-top:auto}
+.evc.dash{border-style:dashed;background:#fafbf8;box-shadow:none}
+.hmw{margin-top:16px;padding:24px 26px;background:var(--lime);border:none;color:var(--night)}
+.hmw .lab{font-size:11px;font-weight:800;letter-spacing:.14em}
+.hmw p{font:700 clamp(18px,2.2vw,23px)/1.3 "Space Grotesk";margin:8px 0 0;letter-spacing:-.02em}
+.callout{margin-top:14px;padding:14px 18px;border:1px dashed #b7c3ba;border-radius:14px;background:#fafbf8;font-size:13px;color:var(--muted)}
+.callout b{color:var(--ink)}
+.vp{background:var(--night);color:#fff;border:none;padding:28px}
+.vp .lab{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--lime)}
+.vp p{font:700 clamp(20px,2.6vw,30px)/1.2 "Space Grotesk";margin:8px 0 0;letter-spacing:-.02em}.vp em{font-style:normal;color:var(--lime)}
+.vp3{margin-top:12px}.vp3 .card{padding:20px}.vp3 .em{font-size:30px}.vp3 b{display:block;font:700 18px "Space Grotesk";margin:6px 0 6px}.vp3 p{margin:0;font-size:13px;color:var(--muted)}
+.vp3 .card:nth-child(1){border-top:5px solid var(--blue)}.vp3 .card:nth-child(2){border-top:5px solid var(--violet)}.vp3 .card:nth-child(3){border-top:5px solid var(--amber)}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 14px;align-items:center;padding:18px 20px}
+.ba div.h{background:#fdeeea;border-radius:12px;padding:9px 13px;font-size:13px}.ba div.n{background:#e9f6ec;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600}
+.ba .ar{color:var(--green);font-weight:800;text-align:center}.ba .t{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.mets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.persona{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px;margin-bottom:12px}
+.pav{width:92px;height:92px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font:700 40px "Space Grotesk";color:#fff}
+.persona h4{margin:0;font:700 22px "Space Grotesk"}.persona .q{font:600 18px/1.3 "Space Grotesk";margin:6px 0 8px}
+.need{padding:18px}.need .t{font:700 16px "Space Grotesk";margin-bottom:8px}
+.need div.r{font-size:13px;padding:7px 11px;border-radius:10px;margin-top:6px}
+.need .r.h{background:#fdeeea}.need .r.s{background:#e9f6ec;font-weight:600}
+.need .r small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.steps9{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px}
+.stp{padding:16px;position:relative}
+.stp .n{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 13px "Space Grotesk";margin-bottom:8px}
+.stp b{display:block;font:700 15px "Space Grotesk"}.stp p{margin:4px 0 8px;font-size:13px;color:var(--muted)}
+.stp .scr{font-size:11px;font-weight:800;background:#e6eefb;color:#2f56a8;border-radius:99px;padding:3px 10px;display:inline-block;margin-right:4px}
+.stp.dec{border:2px solid var(--amber);background:#fffaf0}.stp.dec .n{background:var(--amber);border-radius:8px;transform:rotate(45deg)}.stp.dec .n span{transform:rotate(-45deg)}
+.stp.outapp{border:2px dashed #b7c3ba;background:#fafbf8}.stp.outapp .n{background:#9fb5a8}
+.stp.push .n{background:var(--violet)}.stp.push .scr{background:#f0e9fb;color:#5b3fa6}
+.stp:not(:nth-child(3n)):after{content:"➜";position:absolute;right:-17px;top:50%;color:var(--green);font-size:16px;z-index:2}
+.loopnote{margin-top:12px;font-size:13px;font-weight:700;color:var(--green)}
+.scrs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:11px;font-weight:700;line-height:1.2}
+.sc i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--night);color:var(--lime);font:700 12px "Space Grotesk";margin:0 auto 6px}
+.sc small{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:3px}
+.alt{padding:14px}.alt b{display:block;font-size:13px;margin:7px 0 3px}.alt p{margin:0;font-size:12px;color:var(--muted)}
+.tc{padding:18px}.tc .em{font-size:28px}.tc b{display:block;font:700 16px "Space Grotesk";margin:6px 0 4px}.tc p{margin:0 0 8px;font-size:13px;color:var(--muted)}.tc small{font-size:11px;font-weight:700;color:var(--green)}
+.nope{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.nope span.p{background:#fdeeea;color:#a8361f;border-radius:99px;padding:4px 11px;font-weight:700;text-decoration:line-through}
+.iacard{padding:20px}.iacard h4{margin:0 0 4px;font:700 18px "Space Grotesk"}.iacard>p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.il{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line);font-size:13px}
+.il i{font-style:normal;font-size:20px}.il b{display:block;font-size:14px}.il span.d{color:var(--muted);font-size:12px}.il .tg{margin-left:auto}
+.radar2{overflow-x:auto;margin-top:22px}.radar2 table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px}
+.radar2 th,.radar2 td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+.radar2 th{background:#f7f9f5;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ag.doneitem .sw{background:#9fb5a8!important}.ag.doneitem b:after{content:" ✓";color:var(--green)}
+.ag.nowitem{background:#f1fbd9;border-radius:14px;padding:10px;margin:2px -10px;border:2px solid var(--lime)}
+.ag.nowitem b{color:var(--ink)}
+@media(max-width:960px){.ftabs{display:flex;overflow-x:auto;padding-bottom:6px}.ft{min-width:150px}.tri,.evid,.tgrid,.vp3,.alts{grid-template-columns:1fr 1fr}.steps9{grid-template-columns:1fr 1fr}.stp:after{display:none}.scrs{grid-template-columns:repeat(4,1fr)}.needs,.ia2{grid-template-columns:1fr}}
+@media(max-width:600px){.tri,.evid,.tgrid,.vp3,.alts,.steps9{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.ba .ar{transform:rotate(90deg)}.persona{grid-template-columns:1fr}}
+
+/* FASES (pestañas principales) */
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 28px;scroll-margin-top:84px}
+.pt{border:2px solid var(--line);background:#fff;border-radius:20px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:.2s}
+.pt .no{font:700 24px "Space Grotesk";letter-spacing:-.03em;display:block;line-height:1.1}
+.pt .dt{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-top:2px}
+.pt .stt{display:inline-block;margin-top:9px;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:99px;padding:3px 10px}
+.pt .stt.done{background:#dcefe5;color:#0f6b47}.pt .stt.now{background:var(--lime);color:var(--night)}.pt .stt.lockd{background:#e9ede6;color:#6c7a72}
+.pt:hover{border-color:var(--green)}
+.pt.lk2{border-style:dashed;background:#fafbf8}
+.pt.on{background:var(--night);color:#fff;border-color:var(--night);box-shadow:0 12px 28px rgba(12,23,18,.28)}
+.pt.on .dt{color:#9fb5a8}
+.pp{display:none}.pp.on{display:block}
+#d2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.dl{padding:18px}.dl.ok{border-color:var(--green);background:#f3faf0}
+.dl .own{display:flex;margin-bottom:10px}.dl .own span{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-right:-6px;color:#fff;font:700 12px "Space Grotesk";display:grid;place-items:center}
+.dl b{display:block;font:700 17px "Space Grotesk"}.dl p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.dl label{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:12px;font-weight:800;cursor:pointer}
+.dl input{accent-color:var(--green);width:16px;height:16px}
+.prog{height:12px;border-radius:99px;background:#dfe7df;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .5s}
+.countd{display:inline-block;background:var(--night);color:var(--lime);font:700 14px "Space Grotesk";border-radius:99px;padding:7px 18px}
+.lockp{max-width:780px;margin:6px auto;text-align:center;padding:40px 28px;border:2px dashed #b7c3ba;border-radius:26px;background:repeating-linear-gradient(135deg,#fafbf8,#fafbf8 14px,#f2f5ef 14px,#f2f5ef 28px)}
+.lockp .ico{font-size:44px}.lockp h3{font-size:28px;margin:6px 0}.lockp p{color:var(--muted);margin:0 auto 14px;max-width:520px}
+.lockp .chips{justify-content:center;margin:14px 0}
+.lockp .blur{filter:blur(5px);color:#8a978f;font-size:13px;user-select:none;margin-top:10px}
+/* USER FLOW: diagrama + recorrido */
+.flowcard{padding:14px;overflow-x:auto}
+.flowcard svg{display:block;min-width:700px;width:100%;height:auto}
+.fn{cursor:pointer}.fn:hover rect,.fn:hover path.dm{filter:brightness(.97);stroke-width:2.4}
+.fn.sel rect,.fn.sel path.dm{stroke:var(--green)!important;stroke-width:3}
+.ftx{font:600 12px Inter;fill:#0f1a15;text-anchor:middle}
+.fedge{fill:none;stroke:#8fa398;stroke-width:1.8}
+.flb{font:700 10px Inter;fill:#5f6e67}
+.fbd{fill:#0f6b47}.fbt{font:700 11px "Space Grotesk";fill:#fff;text-anchor:middle}
+.legend3{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend3 b{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.walk{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.phone{width:280px;height:560px;margin:auto;background:#101a15;border-radius:42px;padding:12px;box-shadow:0 24px 50px rgba(12,23,18,.3);position:relative}
+.phone:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:80px;height:20px;border-radius:99px;background:#101a15;z-index:3}
+.scr{width:100%;height:100%;border-radius:32px;background:#fff;overflow:hidden;position:relative;padding:44px 16px 16px;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.scr.dark{background:linear-gradient(160deg,#1b2e24,#0c1712);color:#fff}
+.scr h5{margin:0;font:700 17px "Space Grotesk"}.scr .mut{color:#7a887f;font-size:11px}
+.wf{background:#eef2ec;border-radius:12px;padding:10px 12px;font-weight:600}
+.wf.g{background:#e9f6ec;color:#0f6b47}.wf.a{background:#fdf0d9;color:#8a5a12}.wf.r{background:#fdeeea;color:#a8361f}
+.wbtn{background:var(--green);color:#fff;border-radius:99px;text-align:center;padding:11px;font-weight:800}
+.wbtn.o{background:#fff;color:var(--green);border:2px solid var(--green)}
+.wbar{height:10px;border-radius:99px;background:#dfe7df;overflow:hidden}.wbar i{display:block;height:100%;background:var(--green)}
+.dots3{display:flex;gap:6px}.dots3 i{width:18px;height:18px;border-radius:50%;background:#dfe7df}.dots3 i.f{background:var(--green)}
+.mapw{flex:1;border-radius:14px;background:linear-gradient(135deg,#e8eee4 25%,#dfe8da 25% 50%,#e8eee4 50% 75%,#dfe8da 75%);background-size:36px 36px;position:relative;min-height:170px}
+.mapw .pin{position:absolute;font-size:22px}
+.cam{flex:1;border-radius:16px;background:#1d2923;position:relative;display:grid;place-items:center;color:#9fb5a8;min-height:200px}
+.cam:before,.cam:after{content:"";position:absolute;width:90px;height:90px;border:3px solid var(--lime);border-radius:10px}
+.cam:before{border-right:none;border-bottom:none;top:44px;left:44px;border-radius:12px 0 0 0;width:36px;height:36px}
+.cam:after{border-left:none;border-top:none;bottom:44px;right:44px;border-radius:0 0 12px 0;width:36px;height:36px}
+.vchips{display:flex;gap:4px;flex-wrap:wrap}.vchips button{border:1px solid var(--line);background:#fff;border-radius:99px;font:700 10px Inter;padding:4px 8px;cursor:pointer}.vchips button.on{background:var(--night);color:var(--lime);border-color:var(--night)}
+.vv{display:none;flex-direction:column;gap:8px;align-items:stretch}.vv.on{display:flex}
+.ctr{text-align:center;font-size:34px}
+.winfo{padding:24px}
+.winfo .tag{display:inline-block}.winfo h4{font:700 24px "Space Grotesk";margin:8px 0 6px}.winfo p{margin:0 0 16px;color:var(--muted)}
+.wnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wnav button{border:none;background:var(--night);color:var(--lime);font:800 13px Inter;border-radius:99px;padding:10px 18px;cursor:pointer}.wnav button.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.wdots{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}.wdots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;font:700 11px "Space Grotesk";cursor:pointer;color:var(--muted)}.wdots button.on{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:960px){.ptabs{grid-template-columns:1fr 1fr}#d2{grid-template-columns:1fr 1fr}.walk{grid-template-columns:1fr}}
+@media(max-width:600px){.ptabs,#d2{grid-template-columns:1fr}}
+
+footer{background:var(--night);color:#6f897b;font-size:12px;padding:24px 0 36px}
+
+@media(max-width:960px){.hero-grid,.cal-grid,.ideas{grid-template-columns:1fr}.months,.weeks,.lockgrid{grid-template-columns:1fr 1fr}.arrow{display:none}.engines{grid-template-columns:1fr}.plus{display:none}.flight{grid-template-columns:1fr}.track{height:60px}}
+@media(max-width:600px){.wrap,.top .nav{padding-left:16px;padding-right:16px}.months,.weeks,.lockgrid{grid-template-columns:1fr}.faces{grid-template-columns:1fr 1fr}.together{grid-template-columns:1fr}.hscroll{height:260vh}.top .right{display:none}section{padding:44px 0}}
+/* ============ TEMA GAME · cabina espacial ============ */
+:root{--ink:#efecff;--muted:#a9a2dc;--paper:#0f0a2e;--card:#1d1650;--line:rgba(130,118,255,.28);--green:#14ad68;--lime:#c6ff5e;--night:#0a0624;--amber:#ffc43d;--red:#ff5c7a;--blue:#4dc7ff;--violet:#8b6bff;--pink:#ff5ea8;--shadow:0 18px 40px rgba(4,2,26,.55)}
+body{background:radial-gradient(900px 500px at 12% -5%,#33208f 0,transparent 60%),radial-gradient(800px 500px at 95% 25%,#1c3f9a55 0,transparent 60%),#0d0827;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.5px 1.5px at 40px 60px,#fff9,transparent),radial-gradient(1px 1px at 160px 120px,#c9bfff,transparent),radial-gradient(1.5px 1.5px at 260px 30px,#9fe7ff,transparent),radial-gradient(1px 1px at 90px 200px,#fff7,transparent);background-size:300px 240px;animation:twk 6s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.35}}
+main,header,.hero,.top,footer{position:relative;z-index:1}
+.tl{z-index:30}
+.card{background:linear-gradient(180deg,#261c6b,#1b1450);border:1.5px solid rgba(120,108,255,.38);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.09)}
+.eyebrow{color:var(--blue)}
+h2,h3{color:#fff}
+.sub{color:var(--muted)}
+.top{background:#07031a;border-bottom:1px solid rgba(120,108,255,.25)}
+.hud{display:flex;align-items:center;gap:12px}
+.hud-l{display:flex;flex-direction:column;line-height:1.1;text-align:right}.hud-l b{font:700 13px "Space Grotesk";color:var(--lime);letter-spacing:.08em}.hud-l span{font-size:10px;color:#8f86cf;font-weight:600}
+.xp{width:130px;height:12px;border-radius:99px;background:#1c1450;border:1.5px solid #4a3cb0;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--lime));border-radius:99px;box-shadow:0 0 12px rgba(198,255,94,.7);transition:width .8s}
+.hud-r{font-size:12px;font-weight:800;color:#cfc9ff;white-space:nowrap}.hud-r b{color:var(--amber)}
+.hero{background:radial-gradient(700px 360px at 85% 10%,#4a2fc7aa,transparent 65%),linear-gradient(180deg,#07031a,#150c45);border-bottom:1px solid rgba(120,108,255,.25)}
+.hero:after{display:none}
+.hero .eyebrow{color:var(--blue)}
+.planet{position:absolute;right:7%;top:26px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#ffc27a,#ee5f3a 55%,#7b2150);box-shadow:0 0 40px rgba(255,120,80,.35);animation:flt 7s ease-in-out infinite alternate;z-index:0}
+.planet:after{content:"";position:absolute;left:-26px;right:-26px;top:38px;height:20px;border:3px solid #ffb36b;border-radius:50%;transform:rotate(-14deg);opacity:.85}
+.ufo{position:absolute;right:30%;top:12px;font-size:34px;animation:flt 5s ease-in-out infinite alternate;z-index:0;filter:drop-shadow(0 0 12px rgba(255,94,168,.6))}
+@keyframes flt{from{transform:translateY(0)}to{transform:translateY(14px)}}
+.hero-grid{z-index:1}
+.engine{background:linear-gradient(180deg,#2a1f78,#1c1452);border:1.5px solid #5a49d6;box-shadow:0 0 22px rgba(105,86,255,.25)}
+.engine span,.wowtag{color:#14103a}
+.wowtag{background:linear-gradient(90deg,var(--amber),var(--lime));box-shadow:0 3px 0 #b57a00}
+.tl{background:rgba(10,6,36,.94);border-bottom:1.5px solid rgba(120,108,255,.35)}
+.node{color:#8f86cf}.node.on{color:#fff}
+.node:before{background:#2d2380}
+.node .dot{background:#1d1650;border-color:#3d2fa0;color:#bdb5ff}
+.node.done:before,.node.on:before{background:linear-gradient(90deg,var(--green),var(--lime))}
+.node.done .dot,.node.on .dot{background:var(--green);border-color:var(--lime);color:#fff}
+.node.on .dot{box-shadow:0 0 0 5px rgba(198,255,94,.2),0 0 18px rgba(198,255,94,.45)}
+.zoom{background:rgba(255,255,255,.035);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#fase1,#fases{background:linear-gradient(180deg,rgba(77,199,255,.10),transparent 520px);border-top:4px solid var(--blue)}
+.month.m1{border:2px solid var(--lime);box-shadow:0 0 28px rgba(198,255,94,.18),var(--shadow)}
+.month .tag{letter-spacing:.12em}.m1 .tag{background:var(--lime);color:#14103a}
+.month.after{background:linear-gradient(180deg,#1a1448,#140f3a);border:2px dashed #4a3cb0;box-shadow:none}.after .tag{background:#2a2078;color:#a9a2dc}
+.month.after:after{content:"🔒";position:absolute;top:18px;right:20px;font-size:22px;opacity:.7}
+.month .theme{color:var(--muted)}
+.ic{background:rgba(255,255,255,.07);color:var(--ink)}.after .ic{background:rgba(255,255,255,.04);color:#a9a2dc}
+.flag span{background:linear-gradient(90deg,var(--amber),var(--lime));color:#14103a}.after .flag span{background:#2a2078;color:#a9a2dc}
+.arrow{color:var(--lime)}
+.rh{background:#241a63;color:#b6aef0}.rh.big{background:rgba(198,255,94,.16);color:var(--lime)}.rh.big.x{background:#241a63;color:#a9a2dc}
+.rgrid.m1bg{background:linear-gradient(90deg,rgba(198,255,94,.09) 33.333%,transparent 0)}
+.bar{color:#14103a}.c1{background:var(--lime)}.c2{background:var(--blue)}.c3{background:var(--violet);color:#fff}.c4{background:var(--amber)}
+.bar.gh{background:transparent}.bar.gh.c1{color:var(--lime)}.bar.gh.c2{color:var(--blue)}.bar.gh.c3{color:#b8a2ff}.bar.gh.c4{color:var(--amber)}
+.fl{color:var(--pink)}
+.legend2,.legend3,.hint2{color:var(--muted)}
+.pill{background:rgba(255,255,255,.09);color:var(--ink)}
+.wk{border-top-color:var(--lime)}.wk:nth-child(2){border-top-color:var(--blue)}.wk:nth-child(3){border-top-color:var(--violet)}.wk:nth-child(4){border-top-color:var(--amber)}
+.wk .out{color:var(--lime)}.wk .d,.face .r{color:var(--blue)}
+.mini span{border-color:#1d1650}
+.sneak{background:var(--lime);color:#14103a}
+.idea b,.idea small{color:var(--ink)}.idea small{color:var(--muted)}
+.no .idea{background:rgba(255,92,122,.13);border-color:rgba(255,92,122,.45)}
+.yes .idea{background:rgba(198,255,94,.11);border-color:rgba(198,255,94,.4)}
+.col.yes h4{color:var(--lime)}
+.peekfoot,.callout{background:rgba(255,255,255,.05);border-color:#4a3cb0;color:var(--muted)}.callout b{color:#fff}
+.caption span{color:var(--muted)}
+.photo{box-shadow:0 0 0 4px #3a2f8a,0 0 28px rgba(77,199,255,.45)}
+.face{background:linear-gradient(180deg,#2a2080,#1b1450)}
+.ctry{background:none!important;color:var(--ink);padding:0!important}
+.together{background:linear-gradient(135deg,#2a1f7a,#14103a);border:1.5px solid var(--lime)!important}
+.day{background:rgba(255,255,255,.06);color:#a9a2dc}.day.ev{color:#fff}.day.e1{background:var(--green)}.day.e2{background:#2b8fd1}.day.e3{background:var(--violet)}
+.day.today{box-shadow:0 0 0 3px var(--lime),0 0 16px rgba(198,255,94,.5)}
+.day.past:not(.ev){opacity:.35}
+.ag{border-bottom-color:var(--line)}.ag.tbd .sw{background:transparent;color:#a9a2dc;border-color:#4a3cb0}
+.ag.doneitem .sw{background:#4a3cb0!important}
+.ag.nowitem{background:rgba(198,255,94,.1);border-color:var(--lime)}
+.stop small{color:var(--muted)}
+.track:before{border-top-color:#6f63d8}
+.stop.dest{background:linear-gradient(135deg,#2a1f7a,#14103a);border:1.5px solid var(--lime)}
+.tg.todo{background:transparent}
+.f1badge{background:linear-gradient(135deg,#2a1f7a,#14103a);border:1.5px solid var(--lime)}
+/* tabs de pestañas internas */
+.ft{background:linear-gradient(180deg,#261c6b,#1b1450);border-color:rgba(120,108,255,.38);color:var(--ink)}
+.ft i{background:rgba(255,255,255,.1)}.ft small{color:var(--muted)}
+.ft:hover{border-color:var(--lime)}
+.ft.on{background:linear-gradient(180deg,var(--amber),#f59e0b);color:#14103a;border-color:#ffd978;box-shadow:0 4px 0 #b57a00,0 0 20px rgba(255,196,61,.4)}
+.ft.on i{background:#14103a;color:var(--amber)}.ft.on small{color:#4a3500}
+.draft{background:rgba(255,196,61,.12);color:var(--amber);border-color:rgba(255,196,61,.5)}
+.ps-main{background:linear-gradient(135deg,#2a1f7a,#12093d);border:1.5px solid #5a49d6}
+.ps-main b{color:var(--lime)}
+.evc.dash{background:rgba(255,255,255,.03);box-shadow:none}
+.big2{color:var(--lime)}
+.hmw{background:linear-gradient(90deg,var(--amber),var(--lime));box-shadow:0 5px 0 #b57a00}
+.vp{background:linear-gradient(135deg,#2a1f7a,#12093d);border:1.5px solid #5a49d6}
+.vp3 .card:nth-child(1){border-top-color:var(--blue)}.vp3 .card:nth-child(2){border-top-color:var(--violet)}.vp3 .card:nth-child(3){border-top-color:var(--amber)}
+.ba div.h{background:rgba(255,92,122,.14);color:#ffc6d0}.ba div.n{background:rgba(198,255,94,.13);color:#e7ffc2}
+.ba .ar{color:var(--lime)}
+.need .r.h{background:rgba(255,92,122,.14);color:#ffc6d0}.need .r.s{background:rgba(198,255,94,.12);color:#e7ffc2}
+.need .r small{color:var(--muted)}
+.sc{background:linear-gradient(180deg,#261c6b,#1b1450);border-color:var(--line);color:var(--ink)}.sc i{background:var(--lime);color:#14103a}
+.alt p{color:var(--muted)}
+.tc p,.il .d,.iacard>p{color:var(--muted)}.tc small{color:var(--lime)}
+.il{border-top-color:var(--line)}
+.nope{color:var(--muted)}
+.radar2 th{background:#241a63;color:#b6aef0}.radar2 td{color:var(--ink)}
+.dl.ok{background:linear-gradient(180deg,#1f5a4a,#16403a);border-color:var(--lime)}
+.dl p{color:var(--muted)}.dl b{color:#fff}
+.prog{background:#241a63}
+.lockp{background:repeating-linear-gradient(135deg,#150f3d,#150f3d 14px,#1a1348 14px,#1a1348 28px);border-color:#4a3cb0;color:var(--ink)}
+.lockp p{color:var(--muted)}.lockp .blur{color:#6f63d8}
+.countd{background:linear-gradient(90deg,var(--amber),var(--lime));color:#14103a;box-shadow:0 3px 0 #b57a00}
+.flowcard{background:linear-gradient(180deg,#1d1650,#150f3d)}
+.flb{fill:#c9c2ff}.fedge{stroke:#7e72e0}
+.fn.sel rect,.fn.sel path.dm{stroke:var(--lime)!important;stroke-width:3.5;filter:drop-shadow(0 0 6px rgba(198,255,94,.7))}
+.scr{color:#14103a}.scr.dark{color:#fff}
+.phone{background:#07031a;box-shadow:0 0 0 2px #4a3cb0,0 24px 50px rgba(4,2,26,.6),0 0 40px rgba(105,86,255,.35)}
+.winfo p{color:var(--muted)}
+.wnav button{background:linear-gradient(180deg,var(--amber),#f59e0b);color:#14103a;box-shadow:0 4px 0 #b57a00}
+.wnav button:active{transform:translateY(3px);box-shadow:0 1px 0 #b57a00}
+.wnav button.o{background:#241a63;color:var(--ink);border:1.5px solid #5a49d6;box-shadow:0 4px 0 #120c33}
+.wdots button{background:#241a63;border-color:#4a3cb0;color:#bdb5ff}.wdots button.on{background:var(--lime);color:#14103a;border-color:var(--lime)}
+/* selector de nivel (fases) */
+.ptabs{gap:14px}
+.pt{position:relative;border:none;border-radius:20px;padding:18px 16px 0;min-height:200px;display:flex;flex-direction:column;text-align:left;color:#fff;overflow:hidden;box-shadow:0 10px 24px rgba(4,2,26,.5);outline:2px dashed rgba(255,255,255,.4);outline-offset:6px;transition:transform .2s,box-shadow .2s}
+.pt:hover{transform:translateY(-4px)}
+.pt .lv{font:700 12px "Space Grotesk";letter-spacing:.14em;display:flex;align-items:baseline;gap:8px;opacity:.95}.pt .lv b{font-size:46px;letter-spacing:-.04em;line-height:1;margin-left:auto}
+.pt .car{font-size:44px;margin:8px 0 0}
+.pt .nm{font:700 15px "Space Grotesk";margin-top:6px}
+.pt .ft2{margin:auto -16px 0;padding:11px 16px;background:rgba(0,0,0,.28);font:800 11px Inter;letter-spacing:.1em;font-style:italic}
+.pt .ft2.now{background:rgba(0,0,0,.4);color:var(--lime)}
+.pt.l1{background:linear-gradient(160deg,#ff4f9a,#c2185b)}
+.pt.l2{background:linear-gradient(160deg,#ffb02e,#e07b00)}
+.pt.l3{background:linear-gradient(160deg,#7a2a5a,#46173a)}.pt.l3 .lv,.pt.l3 .nm{opacity:.65}.pt.l3 .car{opacity:.9}
+.pt.lk2{background:linear-gradient(160deg,#7a2a5a,#46173a);border:none}
+.pt.on{outline-color:var(--lime);outline-style:solid;box-shadow:0 0 0 0 transparent,0 0 32px rgba(198,255,94,.45),0 14px 28px rgba(4,2,26,.55);transform:translateY(-6px)}
+.pt.on:after{content:"▼";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);color:var(--lime);font-size:14px;z-index:2}
+.pt .ft2.lockic{}
+@media(max-width:960px){.hud-l,.hud-r{display:none}.planet{opacity:.5}}
+@media(max-width:900px){.ufo{display:none}.planet{width:60px;height:60px;top:8px}}
+@media(max-width:600px){.xp{width:90px}.ufo{display:none}.pt{min-height:150px}}
+
+/* ============ AJUSTES v3 ============ */
+.nowc{border-color:var(--lime)!important;box-shadow:0 0 24px rgba(198,255,94,.2),var(--shadow)}
+.nowc b{color:var(--lime)}.nowc p b{color:#fff}
+/* agenda: botones */
+.gobtn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;border:none;cursor:pointer;background:linear-gradient(180deg,var(--amber),#f59e0b);color:#14103a;font:800 13px Inter;border-radius:99px;padding:9px 16px;box-shadow:0 4px 0 #b57a00;transition:transform .15s,box-shadow .15s}
+.gobtn i{font-style:normal;transition:transform .2s}.gobtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b57a00}.gobtn:hover i{transform:translateX(4px)}.gobtn:active{transform:translateY(3px);box-shadow:0 1px 0 #b57a00}
+.gobtn.hot{background:linear-gradient(180deg,var(--lime),#9be022);box-shadow:0 4px 0 #5f8f0c;animation:pulse 1.8s ease-in-out infinite}
+.gobtn.hot:hover{box-shadow:0 6px 0 #5f8f0c}.gobtn.hot:active{box-shadow:0 1px 0 #5f8f0c}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.ag.nowitem{align-items:flex-start}
+/* mundo */
+.flightw{margin-top:26px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
+.globecard{padding:6px;background:radial-gradient(circle at 50% 50%,#2a1f7a55,transparent 70%),#140e3d}
+#globe{width:100%;height:auto;display:block}
+.stop.dest{text-align:left;padding:26px;display:flex;flex-direction:column;gap:6px}
+.stop.dest .big{font-size:clamp(30px,4vw,44px)}
+.stop.dest .dp{margin:4px 0 8px;font-size:14px;font-weight:500;color:#cfc9ff}.stop.dest .dp b{color:var(--lime)}
+.route{list-style:none;margin:6px 0 6px;padding:0 0 0 14px;border-left:3px dashed #5a49d6;display:grid;gap:10px}
+.route li{position:relative;font-size:14px;font-weight:800;padding-left:10px}
+.route li:before{content:"";position:absolute;left:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:#241a63;border:3px solid #5a49d6}
+.route li.d:before{background:var(--green);border-color:var(--lime)}.route li.n:before{background:var(--amber);border-color:#fff;box-shadow:0 0 0 4px rgba(255,196,61,.3)}
+.route li.fin{color:var(--lime)}.route li.fin:before{background:var(--lime);border-color:#fff}
+.route small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.stop.dest .req{margin-top:auto;color:var(--muted);font-weight:600}
+@media(max-width:960px){.flightw{grid-template-columns:1fr}}
+/* fases clicables */
+.ptabs{gap:16px}
+.pt{outline:none!important;cursor:pointer;min-height:236px;padding:18px 16px 16px;box-shadow:0 8px 0 rgba(0,0,0,.35),0 14px 26px rgba(4,2,26,.5);transition:transform .18s,box-shadow .18s}
+.pt:hover{transform:translateY(-6px);box-shadow:0 12px 0 rgba(0,0,0,.35),0 20px 30px rgba(4,2,26,.55)}
+.pt:active{transform:translateY(2px);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pt .ft2{margin:6px 0 14px;padding:0;background:none!important;font-size:11px}
+.pt .go{margin-top:auto;display:flex;align-items:center;justify-content:center;background:#fff;color:#14103a;font:800 13px Inter;letter-spacing:.04em;border-radius:99px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.pt .go:before{content:"Abrir fase  ▸"}
+.pt.lk2 .go:before{content:"Ver detalle  ▸"}
+.pt.on .go{background:var(--lime);box-shadow:0 4px 0 #5f8f0c}.pt.on .go:before{content:"✓ Estás viendo esta fase"}
+.pt:not(.on) .go{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}90%{transform:translateX(4px)}}
+.pt.on{transform:translateY(-6px);box-shadow:0 0 0 3px var(--lime),0 0 30px rgba(198,255,94,.5),0 14px 26px rgba(4,2,26,.5)}
+.pt.on:after{display:none}
+.pt .lv b{font-size:42px}
+/* cromos */
+.crgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.crm{background:linear-gradient(160deg,#2f2388,#1b1450);border:2px solid #7d6bff;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 5px 0 #0e0a33,0 0 18px rgba(125,107,255,.25)}
+.crm i{display:block;font-style:normal;font-size:38px;line-height:1.1}.crm b{display:block;font:700 14px "Space Grotesk";margin-top:4px;color:#fff}.crm small{display:block;font-size:11px;color:var(--muted)}
+.crm.lock{border-style:dashed;border-color:#4a3cb0;background:#150f3d;box-shadow:none}.crm.lock i{filter:grayscale(1);opacity:.5}.crm.lock b{color:#a9a2dc}
+@media(max-width:700px){.crgrid{grid-template-columns:1fr 1fr}}
+/* user flow v3 */
+.lofi-note{background:rgba(255,196,61,.12);border:1.5px dashed rgba(255,196,61,.6);color:#ffe6a8;border-radius:14px;padding:12px 16px;font-size:13px;margin-bottom:14px}.lofi-note b{color:var(--amber)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
+.seg button{border:2px solid rgba(120,108,255,.4);background:linear-gradient(180deg,#261c6b,#1b1450);color:var(--ink);border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;text-align:left;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;transition:.2s;box-shadow:0 5px 0 #0e0a33}
+.seg button i{grid-row:span 2;font-style:normal;width:36px;height:36px;border-radius:50%;background:#3a2f8a;display:grid;place-items:center;font:800 16px "Space Grotesk"}
+.seg button b{font:700 16px "Space Grotesk"}.seg button small{color:var(--muted);font-size:12px}
+.seg button:hover{border-color:var(--lime);transform:translateY(-2px)}
+.seg button.on{background:linear-gradient(180deg,var(--amber),#f59e0b);color:#14103a;border-color:#ffd978;box-shadow:0 5px 0 #b57a00,0 0 22px rgba(255,196,61,.4)}.seg button.on i{background:#14103a;color:var(--amber)}.seg button.on small{color:#4a3500}
+.fx{display:none}.fx.on{display:block}
+.phone{padding-top:12px}
+.lotag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--amber);color:#14103a;font:800 10px Inter;letter-spacing:.1em;border-radius:99px;padding:4px 12px;white-space:nowrap;z-index:4}
+.phone.lofi .scr{background:#f1f1f5;color:#222}.phone.lofi .scr.dark{background:#2b2b36;color:#fff}
+.phone.lofi .scr h5{color:inherit}
+.phone.lofi .mut{color:#777}.phone.lofi .scr.dark .mut{color:#bbb}
+.phone.lofi .wf{background:#e0e0e8;color:#333;border:1.5px dashed #9a9aa8}
+.phone.lofi .wf.g{background:#d3d3dd;color:#222;border-style:solid;border-color:#8a8a98}
+.phone.lofi .wf.a{background:#ececf2;color:#444}.phone.lofi .wf.r{background:#ddd;color:#222}
+.phone.lofi .wbtn{background:#555;color:#fff;border-radius:8px}
+.phone.lofi .wbtn.o{background:transparent;color:#444;border:2px solid #666}
+.phone.lofi .wbar{background:#cfcfd8}.phone.lofi .wbar i{background:#666}
+.phone.lofi .dots3 i{background:#cfcfd8}.phone.lofi .dots3 i.f{background:#666}
+.phone.lofi .mapw{background:repeating-linear-gradient(45deg,#e7e7ee 0 10px,#dcdce5 10px 20px)}
+.crgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.cr{aspect-ratio:1;border-radius:10px;background:#d3d3dd;border:1.5px solid #8a8a98;display:grid;place-items:center;font-size:22px;font-weight:700;color:#555}.cr.lock{background:#e7e7ee;border-style:dashed;border-color:#aaa;color:#999}
+.wnav button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;gap:6px;align-items:stretch}
+.stg{background:linear-gradient(180deg,#261c6b,#1b1450);border:1.5px solid rgba(120,108,255,.4);border-radius:18px;padding:14px 12px;font-size:12px}
+.stg .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#14103a;font:800 12px "Space Grotesk"}
+.stg b{display:block;font:700 14px "Space Grotesk";margin:6px 0}.stg ul{margin:0;padding-left:16px;color:var(--muted);display:grid;gap:4px}
+.stg.out{border-color:var(--lime);box-shadow:0 0 18px rgba(198,255,94,.2)}
+.pa{align-self:center;color:var(--lime);font-size:18px;font-weight:800}
+.loopb{margin-top:12px;border:1.5px dashed var(--lime);border-radius:14px;padding:12px 16px;font-size:13px;color:#e7ffc2;background:rgba(198,255,94,.07)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ex{padding:18px}.ex .lab{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue)}.ex p{margin:6px 0 0;font-size:14px;color:var(--ink)}.ex em{font-style:normal;color:var(--lime)}.ex b{color:#fff}
+.mech{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.mc{padding:18px}.mc b{display:block;font:700 17px "Space Grotesk";margin:8px 0}.mc ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;display:grid;gap:4px}
+.hids{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hid{padding:18px;border:2px dashed #8b6bff!important;background:#1a1348!important}.hid i{font-style:normal;font-size:30px}.hid b{display:block;font:700 16px "Space Grotesk";margin:6px 0 4px}.hid p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.alts{align-items:stretch}.alt{height:100%}
+@media(max-width:960px){.pipe,.mech{grid-template-columns:1fr}.pa{transform:rotate(90deg);justify-self:center}.two,.hids,.seg{grid-template-columns:1fr}}
+/* tecnologías */
+.tgrid .tc{height:100%}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lg{padding:18px;height:100%;display:flex;flex-direction:column;gap:6px}.lg .lgi{font-size:30px}.lg b{font:700 16px "Space Grotesk"}.lg p{margin:0;font-size:13px;color:var(--muted)}.lg .chips,.lg .tg{margin-top:auto;align-self:flex-start}
+@media(max-width:960px){.langs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.langs{grid-template-columns:1fr}}
+/* claude */
+.claude{padding:24px;margin-bottom:12px;border:2px solid var(--lime)!important;background:linear-gradient(135deg,#2a1f7a,#14103a)!important;box-shadow:0 0 28px rgba(198,255,94,.18),var(--shadow)}
+.cl-h{display:flex;gap:14px;align-items:center}.cl-i{font-size:42px}.cl-h .lab{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--lime)}.cl-h h4{margin:0;font:700 30px "Space Grotesk"}
+.claude>p{margin:10px 0 14px;font-size:15px;color:#e5e1ff}.claude>p b{color:var(--lime)}
+.cl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cl-c{background:rgba(255,255,255,.07);border-radius:14px;padding:14px}.cl-c i{font-style:normal;font-size:24px}.cl-c b{display:block;font:700 15px "Space Grotesk";margin:4px 0}.cl-c span{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.cl-g{grid-template-columns:1fr}}
+/* pits */
+.pits{padding:22px;border:2px solid var(--amber)!important;background:linear-gradient(180deg,#261c6b,#17104a)!important}
+.pit-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.pit-top b{font:700 18px "Space Grotesk"}
+.pit-tag{background:var(--amber);color:#14103a;font:800 11px Inter;letter-spacing:.12em;border-radius:99px;padding:5px 12px;box-shadow:0 3px 0 #b57a00}
+.pit-lane{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:repeating-linear-gradient(90deg,#120c3a 0 22px,#1a1250 22px 44px);border-radius:16px;padding:14px 16px;border:2px dashed #6f63d8}
+.pit-car{position:relative;padding:16px 10px 4px;animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.wr{position:absolute;font-size:20px}.w1{left:-6px;top:0;animation:wob 1s ease-in-out infinite}.w2{right:-6px;top:-2px;animation:wob 1.3s ease-in-out infinite reverse}.w3{left:44%;top:-8px;animation:spin 3s linear infinite}
+@keyframes wob{50%{transform:rotate(25deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+.pit-bays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bay{position:relative;overflow:hidden;background:#241a63;border:1.5px solid #5a49d6;border-radius:12px;padding:10px 12px 12px;font:700 12px "Space Grotesk";color:#fff}
+.bay i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--amber);color:#14103a;margin-right:8px;font-size:11px}
+.bay:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:repeating-linear-gradient(45deg,var(--amber) 0 8px,#14103a 8px 16px);background-size:22px 22px;animation:stripe 1s linear infinite}
+@keyframes stripe{to{background-position:22px 0}}
+.dl .wip{height:8px;border-radius:99px;background:#241a63;overflow:hidden;margin:12px 0 10px}.dl .wip i{display:block;height:100%;width:100%;background:repeating-linear-gradient(45deg,var(--amber) 0 10px,#e07b00 10px 20px);background-size:28px 28px;animation:stripe 1s linear infinite;border-radius:99px}
+@media(max-width:800px){.pit-lane{grid-template-columns:1fr}.pit-bays{grid-template-columns:1fr 1fr}}
+#marks text{fill:#fff}
+.pill.g{background:#3a2a8a;color:#e0d6ff}.pill.p{background:#1f3f7a;color:#cfe6ff}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="nav">
+  <div class="team"><div class="logo">L</div><div><b>Team LAMcitos</b><small>THE UX CALL · UiX INNOVATION CHALLENGE 2026</small></div></div>
+  <div class="hud"><div class="hud-l"><b>NIVEL 2</b><span>Prototipo funcional</span></div><div class="xp"><i id="xpbar"></i></div><div class="hud-r">⭐ <b id="xptxt">1</b>/4 fases</div></div>
+</div></div>
+
+<div class="hero"><div class="planet" aria-hidden="true"></div><div class="ufo" aria-hidden="true">🛸</div><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Roadmap de 3 meses · Rendilitros</div>
+    <h1>Pasa de <em>acumular puntos</em> a <em>subir de nivel.</em></h1>
+  </div>
+  <div class="engines">
+    <div class="wowtag">✨ EFECTO WOW</div>
+    <div class="engine"><i>🔮</i><b>Predictivo</b><p>“Recuerda llenar” antes de que sea tarde.</p></div>
+    <div class="plus">+</div>
+    <div class="engine"><i>🎮</i><b>Gamificación</b><p>Retos, badges y logros que dan ganas de volver.</p></div>
+  </div>
+</div></div>
+
+<nav class="tl" aria-label="Línea de tiempo"><ol id="tl"></ol></nav>
+
+<main>
+
+<!-- 4. SQUAD -->
+<section id="squad" class="zoom"><div class="wrap">
+  <div class="reveal"><div class="eyebrow">01 · El equipo</div><h2>Team LAMcitos.</h2></div>
+  <div class="faces">
+    <div class="card face reveal"><div class="photo" style="background:#e879b0"><span>A</span><img data-src="caras/anny" alt="Anny"></div><h3>Anny</h3><div class="r">UX Designer</div><div class="ctry">🇵🇦 Panamá</div>
+      <div class="chips"><span class="pill">🔎 Investigación</span><span class="pill">🧭 Flujos</span><span class="pill">🧪 Pruebas</span></div></div>
+    <div class="card face reveal d1"><div class="photo" style="background:#5b82d6"><span>J</span><img data-src="caras/jose" alt="Jose"></div><h3>Jose</h3><div class="r">UX Writer</div><div class="ctry">🇭🇳 Honduras</div>
+      <div class="chips"><span class="pill">✍️ Voz y retos</span></div></div>
+    <div class="card face reveal d2"><div class="photo" style="background:#8a6fd1"><span>D</span><img data-src="caras/dave" alt="Dave"></div><h3>Dave</h3><div class="r">UI Designer</div><div class="ctry">🇬🇹 Guatemala</div>
+      <div class="chips"><span class="pill">🎨 UI</span><span class="pill">🏅 Badges y niveles</span></div></div>
+    <div class="card face reveal d3"><div class="photo" style="background:#d98e1f"><span>L</span><img data-src="caras/luigi" alt="Luigi"></div><h3>Luigi</h3><div class="r">AI Driver</div><div class="ctry">🇬🇹 Guatemala</div>
+      <div class="chips"><span class="pill">🤖 IA y predictivo</span><span class="pill">🧪 Prototipo</span><span class="pill">📓 AI Log</span></div></div>
+  </div>
+  <div class="card together reveal"><div class="big">🤝</div><div><h3>Todos planeamos trabajar <em>en conjunto</em> y cada quien liderará su parte.</h3><p>Los cuatro participamos en cada fase: quien lidera responde por el entregable, el resto contribuye y cuestiona. La IA es responsabilidad de todos.</p></div></div>
+</div></section>
+
+<!-- 5. CALENDARIO -->
+<section id="calendar"><div class="wrap">
+  <div class="reveal"><div class="eyebrow">02 · Calendario y siguientes pasos</div><h2>El camino hasta Config 2027.</h2><p class="sub">Cada filtro hay que superarlo para llegar al final.</p></div>
+  <div class="cal-grid">
+    <div class="card cal reveal"><h3>Nov – Dic 2026</h3>
+      <div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="days" id="days"></div></div>
+    <div class="card agenda reveal d1"><h3>Agenda</h3>
+      <div class="ag doneitem"><div class="sw" style="background:var(--green)">30<br>NOV</div><div><b>Registro del squad</b><span class="s">Completado · todos</span></div></div>
+      <div class="ag doneitem"><div class="sw" style="background:var(--blue)">7<br>DIC</div><div><b>Filtro 1 · Fase 1</b><span class="s">Los 7 entregables</span><button class="gobtn" onclick="goPhase(1)">Ver Fase 1 <i>▸</i></button></div></div>
+      <div class="ag nowitem"><div class="sw" style="background:var(--violet)">14<br>DIC</div><div><b>AHORA · Filtro 2 · Prototipo funcional</b><span class="s">UX Writing, UX, UI, prototipo y AI Log · Jose + Anny + Dave + Luigi</span><button class="gobtn hot" onclick="goPhase(2)">Ir a la Fase 2 <i>▸</i></button></div></div>
+      <div class="ag tbd"><div class="sw">DIC<br>TBD</div><div><b>Jurado sorpresa</b><span class="s">15 min · 2 presentan</span></div></div>
+      <div class="ag tbd"><div class="sw">TBD</div><div><b>Final con cliente</b><span class="s">Aquí se juega el WOW</span></div></div>
+    </div>
+  </div>
+
+  <div class="flightw reveal" id="flight">
+    <div class="card globecard"><svg id="globe" viewBox="0 0 640 520" role="img" aria-label="Globo con rutas desde Guatemala, Honduras y Panamá hacia San Francisco"></svg></div>
+    <div class="card stop dest"><div class="eyebrow">Rumbo a San Francisco</div><span class="big">Config 2027</span>
+      <p class="dp">Cuatro personas, tres países y un mismo destino: <b>vamos a estar ahí.</b></p>
+      <ol class="route"><li class="d">✅ Fase 1<small>7 dic · completada</small></li><li class="n">🔥 Fase 2<small>14 dic · ahora</small></li><li>🔒 Fase 3<small>jurado sorpresa</small></li><li>🔒 Fase 4<small>cliente</small></li><li class="fin">✈️ Config 2027<small>San Francisco</small></li></ol>
+      <small class="req">Requisito: visa y pasaporte vigentes para mayo 2027.</small></div>
+  </div>
+</div></section>
+
+<!-- 1. ROADMAP GLOBAL -->
+<section id="roadmap" class="zoom"><div class="wrap">
+  <div class="reveal"><div class="eyebrow">03 · Vista global</div>
+  <h2>3 meses, 3 saltos.</h2>
+  <p class="sub">El hackathon es el primer salto. Los otros dos son hacia donde iría Rendilitros.</p></div>
+
+  <div class="months">
+    <div class="card month m1 reveal"><span class="tag">MES 1 · HACKATHON</span><h3>Probar</h3><p class="theme">De la idea a un prototipo funcional</p>
+      <div class="icons"><div class="ic"><i>🔎</i>Explorar</div><div class="ic"><i>✏️</i>Wireframes</div><div class="ic"><i>🧪</i>Prototipo</div><div class="ic"><i>🎤</i>Pitch</div></div>
+      <div class="flag"><span>14 DIC</span>Prototipo funcional</div><div class="arrow">➜</div></div>
+    <div class="card month after reveal d1"><span class="tag">MES 2 · DESPUÉS</span><h3>Construir</h3><p class="theme">Del prototipo al producto real</p>
+      <div class="icons"><div class="ic"><i>🧱</i>Datos reales</div><div class="ic"><i>🔮</i>Modelo predictivo</div><div class="ic"><i>🎮</i>Juego completo</div><div class="ic"><i>🎨</i>Design system</div></div>
+      <div class="flag"><span>SEM 8</span>Beta interna</div><div class="arrow">➜</div></div>
+    <div class="card month after reveal d2"><span class="tag">MES 3 · DESPUÉS</span><h3>Escalar</h3><p class="theme">Pilotar, medir y crecer</p>
+      <div class="icons"><div class="ic"><i>🎄</i>Eventos con IA</div><div class="ic"><i>🤝</i>Loyalty companion</div><div class="ic"><i>🚀</i>Piloto</div><div class="ic"><i>📊</i>Métricas</div></div>
+      <div class="flag"><span>SEM 12</span>Sesión con cliente</div></div>
+  </div>
+
+  <div class="card road reveal"><div class="in" id="road"></div></div>
+  <div class="legend2"><span><b class="c1" style="background:var(--green)"></b>Hackathon (sólido)</span><span><b class="gh"></b>Después del reto (punteado)</span><span>🔮 y 🎮 avanzan juntos en todo el roadmap</span></div>
+</div></section>
+
+<!-- 2. ZOOM MES 1 -->
+<section id="mes1"><div class="wrap">
+  <div class="reveal"><div class="eyebrow">04 · Zoom al hackathon</div>
+  <h2>Mes 1: el que sí construimos.</h2>
+  <p class="sub">Cuatro semanas. El prototipo funcional se entrega el 14 de diciembre.</p></div>
+  <div class="weeks">
+    <div class="card wk reveal"><div class="d">SEM 1 · 30 NOV – 6 DIC</div><div class="big">🔎</div><h3>Explorar</h3>
+      <div class="chips"><span class="pill">Inspiración y referencias de diseño</span><span class="pill">Auditoría</span><span class="pill">Benchmark</span><span class="pill">Hype Cycle</span></div>
+      <div class="out">✅ Filtro 7 dic · Fase 1</div><div class="mini" data-m="A,L"></div></div>
+    <div class="card wk reveal d1"><div class="d">SEM 1–2</div><div class="big">✏️</div><h3>Imaginar y cuestionar</h3>
+      <div class="chips"><span class="pill p">Wireframes low-fi</span><span class="pill p">Prototipos mid-fi</span><span class="pill g">Retos y badges</span><span class="pill">User flow</span></div>
+      <div class="out">🏁 Flujos y wireframes</div><div class="mini" data-m="A,D,J"></div></div>
+    <div class="card wk reveal d2"><div class="d">SEM 2 · HASTA 14 DIC</div><div class="big">🧪</div><h3>Prototipo funcional</h3>
+      <div class="chips"><span class="pill">UI alta fidelidad</span><span class="pill p">Predicción simulada</span><span class="pill g">Juego navegable</span><span class="pill">Voz del copiloto</span></div>
+      <div class="out">🏁 Filtro 14 dic</div><div class="mini" data-m="L,D,J"></div></div>
+    <div class="card wk reveal d3"><div class="d">SEM 3–4 · DIC</div><div class="big">🎤</div><h3>Validar y ensayar</h3>
+      <div class="chips"><span class="pill">Pruebas</span><span class="pill">1+ mejora</span><span class="pill">Pitch 15 min</span></div>
+      <div class="out">🏁 Jurado · fecha por confirmar</div><div class="mini" data-m="A,J,D,L"></div></div>
+  </div>
+  <p class="hint2 reveal">🔮 = predictivo · 🎮 = juego &nbsp;·&nbsp; Anillo verde = quien lidera la fase. Los cuatro participan en todas.</p>
+</div></section>
+
+<!-- 5. FASES -->
+<section id="fases"><div class="wrap">
+  <div class="reveal"><div class="eyebrow">05 · Fases de la convocatoria</div>
+  <h2>Cuatro fases hasta Config 2027.</h2>
+  <p class="sub">Cada fase es un nivel. <b>Toca una tarjeta</b> para abrirla.</p></div>
+
+  <div class="ptabs reveal" id="ptabs" role="tablist">
+    <button class="pt l1 on" data-pt="1"><span class="lv">NIVEL<b>01</b></span><span class="car">🏁</span><span class="nm">Fase 1 · 7 entregables</span><span class="ft2">✅ COMPLETADA</span><span class="go"></span></button>
+    <button class="pt l2" data-pt="2"><span class="lv">NIVEL<b>02</b></span><span class="car">🏎️</span><span class="nm">Fase 2 · Prototipo funcional</span><span class="ft2 now">🔥 AHORA · 14 dic</span><span class="go"></span></button>
+    <button class="pt l3 lk2" data-pt="3"><span class="lv">NIVEL<b>03</b></span><span class="car lockic">🔒</span><span class="nm">Fase 3 · Jurado sorpresa</span><span class="ft2">POR DESBLOQUEAR</span><span class="go"></span></button>
+    <button class="pt l3 lk2" data-pt="4"><span class="lv">NIVEL<b>04</b></span><span class="car lockic">🔒</span><span class="nm">Fase 4 · Cliente</span><span class="ft2">🛫 RUMBO A CONFIG 2027</span><span class="go"></span></button>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="pp on" id="pp-1">
+    <div class="f1head reveal"><div><div class="eyebrow">FASE 1 · FILTRO DEL 7 DIC</div><h3 style="font-size:28px;margin:4px 0">Los 7 entregables.</h3>
+    <p class="sub" style="margin-bottom:0">Problema, propuesta, persona, flujo, innovación, tecnologías e IA.</p></div>
+    <div class="f1badge">✅ Fase 1<small>Filtro 7 dic · completada</small></div></div>
+    <div class="ftabs reveal" id="ftabs" role="tablist">
+    <button class="ft on" data-ft="ps"><i>1</i><b>Problem statement</b><small>problema y contexto</small></button>
+    <button class="ft" data-ft="so"><i>2</i><b>Solution overview</b><small>propuesta de valor</small></button>
+    <button class="ft" data-ft="nec"><i>3</i><b>Necesidad de la persona usuaria</b><small>lo que resolvemos</small></button>
+    <button class="ft" data-ft="uf"><i>4</i><b>User flow</b><small>recorrido principal</small></button>
+    <button class="ft" data-ft="hy"><i>5</i><b>Hype Cycle</b><small>justifica la innovación</small></button>
+    <button class="ft" data-ft="tec"><i>6</i><b>Tecnologías</b><small>cuáles integramos</small></button>
+    <button class="ft" data-ft="ia"><i>7</i><b>IAs</b><small>cuáles utilizamos</small></button>
+  </div>
+
+  <!-- 1 PROBLEM STATEMENT -->
+  <div class="fp on" id="fp-ps">
+    <div class="card ps-main reveal"><span class="lab">PROBLEM STATEMENT</span>
+      <p>El conductor que carga gasolina <b>regularmente</b> necesita sentir que <b>cada visita le ofrece un beneficio tangible y alcanzable</b>. Sin embargo, hoy Rendipuntos <b>no logra generar una preferencia por la marca</b>: la acumulación lenta, las recompensas lejanas y las fricciones en el registro y la ubicación hacen que el usuario siga <b>eligiendo dónde cargar por precio y cercanía</b>, sin una motivación real para regresar. Esto <b>limita la fidelización y la recurrencia</b> de clientes.</p></div>
+    <h3 class="sh">Contexto</h3>
+    <div class="tri" style="margin-top:0">
+      <div class="card reveal"><div class="em">🏁</div><b>Qué pasa</b><p>Compiten más de 325 marcas de gasolineras en México (CRE, vía Pluxee). El combustible es casi idéntico, así que la lealtad depende de la experiencia y los beneficios.</p></div>
+      <div class="card reveal d1"><div class="em">🚗</div><b>A quién afecta</b><p>A conductores que cargan cada semana y a Grupo Rendilitros, que pierde visitas frente a estaciones cercanas de otras marcas.</p></div>
+      <div class="card reveal d2 nowc"><div class="em">⏱️</div><b>Por qué ahora</b><p>Tener puntos ya no diferencia: OXXO Gas y BP también los dan. En cambio, la <b>gamificación y la IA predictiva</b> están subiendo en el Hype Cycle: entrar ahora nos pone <b>un paso por delante del resto</b> en lugar de copiar lo que todos ya hacen.</p></div>
+    </div>
+    <h3 class="sh">Evidencia</h3>
+    <div class="evid">
+      <div class="card evc reveal"><div class="big2">3.0 / 5</div><p>Calificación de Rendipuntos en App Store, con 162 calificaciones.</p><span class="tg ok">DATO PÚBLICO</span><small>App Store México, consultada nov. 2026</small></div>
+      <div class="card evc reveal d1"><div class="big2">320 L → 2 L</div><p>Quejas recurrentes: puntos lentos, premios pobres (una reseña menciona 320 litros para obtener 2), GPS que ubica mal y correo de activación que no llega.</p><span class="tg warn">CUALITATIVO · MUESTRA PEQUEÑA</span><small>Reseñas de la misma ficha</small></div>
+      <div class="card evc reveal d2"><div class="big2">27% · 25%</div><p>De la Gen Z y de los millennials consideran que los programas de lealtad no son divertidos.</p><span class="tg warn">DATO GLOBAL, NO DE MÉXICO</span><small>Euromonitor, Voice of the Consumer: Loyalty Survey 2025</small></div>
+      <div class="card evc reveal"><div class="big2">Gartner</div><p>Recomienda usar gamificación en todo el recorrido para mejorar la retención de programas de lealtad.</p><span class="tg info">RECOMENDACIÓN DE ANALISTA</span><small>Gartner, mayo 2025</small></div>
+      <div class="card evc dash reveal d1"><div class="big2" style="color:#7b8a82;font-size:22px">MAU · visitas · canje · abandono</div><p>Métricas internas de Rendipuntos para dimensionar el problema.</p><span class="tg todo">POR VALIDAR</span><small>Datos internos de Rendilitros</small></div>
+    </div>
+    <div class="card hmw reveal"><span class="lab">HOW MIGHT WE</span><p>¿Cómo podríamos convertir cada carga en un avance visible hacia un premio alcanzable, para que el conductor elija Rendilitros aun cuando otra estación esté igual de cerca?</p></div>
+    <div class="callout reveal"><b>Para reforzar la evidencia:</b> sumar 6 a 8 entrevistas rápidas en estación y un corte de datos internos (frecuencia y canje). Presentamos siempre la barrera desde la persona usuaria; las métricas de negocio son la consecuencia.</div>
+  </div>
+
+  <!-- 2 SOLUTION OVERVIEW -->
+  <div class="fp" id="fp-so">
+    <span class="draft">✍️ BORRADOR DEL SQUAD · AJUSTAR</span>
+    <div class="card vp reveal"><span class="lab">PROPUESTA DE VALOR</span>
+      <p>Rendilitros te avisa <em>cuándo y dónde cargar</em> y convierte cada carga en <em>un avance visible</em> hacia un premio que sí puedes alcanzar.</p></div>
+    <div class="vp3">
+      <div class="card reveal"><div class="em">🔮</div><b>Anticipa</b><p>Estudia tus patrones de carga, calcula cuándo te toca y te avisa si pasas cerca de una Rendilitros, con la estación y su beneficio del día.</p></div>
+      <div class="card reveal d1"><div class="em">🎮</div><b>Avanza</b><p>Retos cortos (3 cargas en la semana), retos escondidos y progreso visible al siguiente premio.</p></div>
+      <div class="card reveal d2"><div class="em">🎁</div><b>Recompensa</b><p>Puntos con cada carga, badges y cromos que coleccionas, y premios reales: descuentos y cupones en el Monedero.</p></div>
+    </div>
+    <h3 class="sh">🏅 Badges y cromos para coleccionar</h3>
+    <div class="crgrid reveal">
+      <div class="crm"><i>🥇</i><b>Primera carga</b><small>Bienvenida</small></div>
+      <div class="crm"><i>🧭</i><b>Explorador</b><small>3 estaciones distintas</small></div>
+      <div class="crm"><i>⚡</i><b>Doble turno</b><small>2 cargas en un día</small></div>
+      <div class="crm"><i>🔥</i><b>Racha de 4 semanas</b><small>Constancia</small></div>
+      <div class="crm"><i>🌅</i><b>Madrugador</b><small>Carga antes de las 7:00</small></div>
+      <div class="crm"><i>🛣️</i><b>Ruta Norte</b><small>Colección por región</small></div>
+      <div class="crm lock"><i>🕵️</i><b>???</b><small>Cromo secreto</small></div>
+      <div class="crm lock"><i>👑</i><b>???</b><small>Se abre en nivel 5</small></div>
+    </div>
+    <p class="hint2">Ejemplos ilustrativos: los badges y cromos finales se definen en la Fase 2.</p>
+    <h3 class="sh">Hoy vs. con la propuesta</h3>
+    <div class="card ba reveal">
+      <span class="t">HOY EN RENDIPUNTOS</span><span></span><span class="t">CON LA PROPUESTA</span>
+      <div class="h">Los puntos llegan lento</div><div class="ar">➜</div><div class="n">Cada carga mueve un reto y se ve el avance al instante</div>
+      <div class="h">El premio se ve lejano</div><div class="ar">➜</div><div class="n">Metas cortas con cupón alcanzable en pocas cargas</div>
+      <div class="h">La app falla en registro y ubicación</div><div class="ar">➜</div><div class="n">Alta con código por SMS, check-in de un toque y mapa que funciona sin GPS</div>
+      <div class="h">Tener puntos ya no diferencia</div><div class="ar">➜</div><div class="n">Un aviso con estación y beneficio da motivo para elegir la marca</div>
+    </div>
+    <h3 class="sh">Consecuencia para el negocio</h3>
+    <div class="mets reveal"><span class="pill">📈 Frecuencia de visita</span><span class="pill">🔁 Retención</span><span class="pill">🎟️ Tasa de canje</span><span class="pill">📉 Menos abandono</span><span class="tg todo">POR VALIDAR CON DATOS INTERNOS</span></div>
+    <div class="callout reveal"><b>Efecto WOW:</b> pasar de acumular puntos a subir de nivel. El predictivo y la gamificación van de la mano: la predicción dispara el reto y el juego da razones para volver.</div>
+  </div>
+
+  <!-- 3 NECESIDAD -->
+  <div class="fp" id="fp-nec">
+    <span class="draft">✍️ BORRADOR DEL SQUAD · VALIDAR CON ENTREVISTAS</span>
+    <div class="card persona reveal"><div class="pav">L</div>
+      <div><h4>Luis</h4><div style="font-size:12px;font-weight:800;color:var(--green);letter-spacing:.06em">CONDUCTOR QUE CARGA CADA SEMANA · NORTE DE MÉXICO</div>
+      <div class="q">“Quiero sentir que cada carga me devuelve algo, y pronto.”</div>
+      <span class="tg warn">PERSONA A PARTIR DE RESEÑAS Y DEL FLUJO · PENDIENTE DE 6–8 ENTREVISTAS</span></div></div>
+    <h3 class="sh">Lo que necesita y cómo lo resolvemos</h3>
+    <div class="needs">
+      <div class="card need reveal"><div class="t">1 · Saber cuándo y dónde cargar</div><div class="r h"><small>HOY</small>Elige estación por precio y cercanía, sin ayuda.</div><div class="r s"><small>LO RESOLVEMOS CON</small>Aviso predictivo y estación recomendada con el beneficio del día.</div></div>
+      <div class="card need reveal d1"><div class="t">2 · Ver que avanza hacia un premio</div><div class="r h"><small>HOY</small>Puntos lentos y premios lejanos (320 litros por 2).</div><div class="r s"><small>LO RESOLVEMOS CON</small>Retos cortos y progreso visible al siguiente premio.</div></div>
+      <div class="card need reveal"><div class="t">3 · Registrar la carga sin fricción</div><div class="r h"><small>HOY</small>El registro falla y el correo de activación no llega.</div><div class="r s"><small>LO RESOLVEMOS CON</small>Alta con código por SMS y check-in en la estación con un toque.</div></div>
+      <div class="card need reveal d1"><div class="t">4 · Que lo básico funcione</div><div class="r h"><small>HOY</small>El GPS ubica mal.</div><div class="r s"><small>LO RESOLVEMOS CON</small>Mapa que funciona sin GPS: elige ciudad a mano y sigue.</div></div>
+    </div>
+  </div>
+
+  <!-- 4 USER FLOW -->
+  <div class="fp" id="fp-uf">
+    <div class="fh"><h3>Dos flujos que se alimentan entre sí.</h3><p>El flujo 1 te trae a la estación gracias a la predicción. El flujo 2 convierte cada carga en badges, puntos y premios reales.</p></div>
+    <div class="lofi-note reveal"><b>⚠️ Baja fidelidad.</b> Las pantallas son wireframes para explicar el flujo, no la UI final. La UI de alta fidelidad es parte de la Fase 2.</div>
+
+    <div class="seg reveal" id="seg">
+      <button class="on" data-fl="1"><i>1</i><b>Interacción predictiva</b><small>del aviso a la carga</small></button>
+      <button data-fl="2"><i>2</i><b>Badges, puntos y premios</b><small>de la carga a la recompensa real</small></button>
+    </div>
+
+    <h3 class="sh" style="margin-top:6px">Recorrido por pantallas</h3>
+    <div class="walk reveal">
+      <div class="phone lofi"><div class="lotag">WIREFRAME · BAJA FIDELIDAD</div><div class="scr" id="phscr"></div></div>
+      <div class="card winfo"><span class="tg info" id="wtag"></span><h4 id="wtitle"></h4><p id="wtext"></p>
+        <div class="wnav"><button class="o" id="wprev">← Anterior</button><button id="wnext">Siguiente →</button></div>
+        <div class="wdots" id="wdots"></div></div>
+    </div>
+
+    <h3 class="sh">Diagrama del flujo</h3>
+    <div class="card flowcard reveal"><svg id="flowsvg" viewBox="0 0 830 985" role="img" aria-label="Diagrama del user flow"></svg></div>
+    <div class="legend3"><span><b style="background:#fff;border:1.5px solid #8fa398"></b>Pantalla o paso</span><span><b style="background:#fffaf0;border:1.5px solid #f2a93b"></b>Decisión</span><span><b style="background:#e6eefb;border:1.5px solid #5b82d6"></b>Camino alterno</span><span><b style="background:#fdeeea;border:1.5px solid #e2543b"></b>Caso límite</span><span><b style="background:#efe9ff;border:1.5px dashed #8b6bff"></b>Secreto</span><span>Toca un paso numerado para verlo en el teléfono</span></div>
+
+    <!-- EXTRA FLUJO 1 -->
+    <div class="fx on" id="fx-1">
+      <h3 class="sh">Cómo lo hace por dentro: del dato a la predicción</h3>
+      <div class="pipe reveal">
+        <div class="stg"><span class="n">1</span><b>Datos que recolectamos</b><ul><li>Historial de cargas: fecha, hora, litros y estación</li><li>Ubicación y rutas frecuentes (con permiso)</li><li>Día y hora habituales</li><li>Precio y promociones del día</li></ul></div>
+        <div class="pa">➜</div>
+        <div class="stg"><span class="n">2</span><b>Preparación</b><ul><li>Limpiar y unir los datos</li><li>Días entre cargas</li><li>Litros por carga</li><li>Estación y día de la semana habituales</li></ul></div>
+        <div class="pa">➜</div>
+        <div class="stg"><span class="n">3</span><b>Modelo</b><ul><li>Aprende tu patrón de carga</li><li>Estima “días hasta tu próxima carga”, con un rango de confianza</li><li>Versión 0: promedio móvil · Versión 1: modelo de series de tiempo</li></ul></div>
+        <div class="pa">➜</div>
+        <div class="stg"><span class="n">4</span><b>Reglas de aviso</b><ul><li>¿Ya pasó cerca del 80% de tu intervalo?</li><li>¿Pasas cerca de una estación (≤ 1.5 km)?</li><li>No molestar de noche · máx. 1 aviso al día</li></ul></div>
+        <div class="pa">➜</div>
+        <div class="stg out"><span class="n">5</span><b>Salida</b><ul><li>Notificación push proactiva</li><li>Estación recomendada y beneficio del día</li></ul></div>
+      </div>
+      <div class="loopb reveal">🔁 <b>Ciclo de aprendizaje:</b> si cargó, si ignoró el aviso o a qué hora lo abrió, todo vuelve al modelo y recalibra el intervalo de la persona.</div>
+      <div class="two reveal">
+        <div class="card ex"><span class="lab">EJEMPLO CON LUIS</span><p>Luis carga cada <b>5 días</b>, casi siempre jueves y lunes. Hoy es el <b>día 4</b> y pasa a 1.2 km de una Rendilitros: el modelo lo detecta y le avisa <em>“ya casi toca cargar”</em> con la estación y sus puntos dobles.</p></div>
+        <div class="card ex"><span class="lab">CÓMO LO IMPLEMENTAMOS</span><p><b>Prototipo (Fase 2):</b> datos simulados y reglas que se ejecutan en el navegador. <b>Producto real:</b> servicio con API, tarea programada que evalúa a cada persona, notificaciones push y geocercas alrededor de las estaciones.</p></div>
+      </div>
+      <h3 class="sh">Cuando algo sale distinto</h3>
+      <div class="alts">
+        <div class="card alt reveal"><span class="tg lim">CASO LÍMITE</span><b>Ubicación denegada</b><p>El aviso llega a la hora estimada y se elige ciudad a mano; el mapa sigue funcionando.</p></div>
+        <div class="card alt reveal d1"><span class="tg vac">ESTADO VACÍO</span><b>Usuario nuevo sin historial</b><p>Pregunta cada cuánto carga y usa ese dato hasta tener 3 cargas reales.</p></div>
+        <div class="card alt reveal d2"><span class="tg lim">CASO LÍMITE</span><b>Ignora 3 avisos seguidos</b><p>Baja la frecuencia y pregunta cuándo prefiere recibirlos.</p></div>
+        <div class="card alt reveal"><span class="tg reg">REGLA</span><b>No molestar</b><p>Sin avisos de noche ni más de uno al día, aunque el modelo insista.</p></div>
+        <div class="card alt reveal d1"><span class="tg lim">CASO LÍMITE</span><b>Ninguna estación cerca</b><p>No se envía aviso fuera de zona; muestra la más cercana con distancia real.</p></div>
+        <div class="card alt reveal d2"><span class="tg lim">CASO LÍMITE</span><b>No llegó a la estación</b><p>Un solo recordatorio más tarde y se detiene.</p></div>
+      </div>
+    </div>
+
+    <!-- EXTRA FLUJO 2 -->
+    <div class="fx" id="fx-2">
+      <h3 class="sh">De la carga al premio real</h3>
+      <div class="mech reveal">
+        <div class="card mc"><span class="tg ok">1 · GANAS</span><b>Cada carga mueve algo</b><ul><li>Puntos por cada carga</li><li>Progreso en retos visibles</li><li>Pistas hacia retos escondidos</li></ul></div>
+        <div class="pa">➜</div>
+        <div class="card mc"><span class="tg info">2 · DESBLOQUEAS</span><b>Badges, cromos y niveles</b><ul><li>Badge al completar un reto</li><li>Cromos para coleccionar</li><li>Subes de nivel con constancia</li></ul></div>
+        <div class="pa">➜</div>
+        <div class="card mc"><span class="tg warn">3 · CANJEAS</span><b>Premios reales</b><ul><li>Descuento por litro</li><li>Cupones en la tienda</li><li>Premios mayores por nivel</li></ul></div>
+      </div>
+      <p class="hint2">Los premios son ejemplos: el catálogo y los valores se definen con Rendilitros según su margen.</p>
+      <h3 class="sh">🕵️ Retos y premios escondidos</h3>
+      <div class="hids">
+        <div class="card hid reveal"><i>📍</i><b>La ruta de 3 estaciones</b><p>Carga en estas 3 estaciones marcadas y desbloquea un cromo exclusivo y un descuento.</p><span class="tg reg">SECRETO · SE REVELA AL LOGRARLO</span></div>
+        <div class="card hid reveal d1"><i>⚡</i><b>Doble turno</b><p>Carga más de 1 vez en el mismo día y recibe puntos extra sorpresa.</p><span class="tg reg">SECRETO · SE REVELA AL LOGRARLO</span></div>
+        <div class="card hid reveal d2"><i>🎁</i><b>Premio sorpresa de nivel</b><p>Al subir de nivel se abre un premio que no estaba en el catálogo.</p><span class="tg reg">SECRETO · SE REVELA AL LOGRARLO</span></div>
+      </div>
+      <h3 class="sh">Cuando algo sale distinto</h3>
+      <div class="alts">
+        <div class="card alt reveal"><span class="tg reg">REGLA</span><b>Carga con pocos litros</b><p>Suma puntos pero no avanza el reto, y explica por qué.</p></div>
+        <div class="card alt reveal d1"><span class="tg vac">ESTADO VACÍO</span><b>Sin retos activos</b><p>“Tu próximo reto llega el lunes”, con cuenta regresiva y progreso de nivel.</p></div>
+        <div class="card alt reveal d2"><span class="tg lim">CASO LÍMITE</span><b>Cromo repetido</b><p>Se convierte en puntos para que nada se pierda.</p></div>
+        <div class="card alt reveal"><span class="tg lim">CASO LÍMITE</span><b>Puntos insuficientes</b><p>El premio muestra cuánto falta y qué reto lo acerca.</p></div>
+        <div class="card alt reveal d1"><span class="tg lim">CASO LÍMITE</span><b>Cupón por vencer o vencido</b><p>Aviso 48 horas antes; los vencidos pasan a un historial.</p></div>
+        <div class="card alt reveal d2"><span class="tg vac">ESTADO VACÍO</span><b>Colección vacía</b><p>Muestra el primer cromo como meta alcanzable en la próxima carga.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 HYPE CYCLE -->
+  <div class="fp" id="fp-hy">
+  <div class="fh"><span class="tg ok">HYPE CYCLE · JUSTIFICA LA INNOVACIÓN</span><h3 style="margin-top:8px">Así decidimos qué sí.</h3>
+  <p>Haz scroll: el carrito recorre el Hype Cycle y suelta o conserva ideas por el camino.</p></div>
+  <div class="hscroll" id="hscroll"><div class="stick">
+    <div class="card">
+      <svg class="curve" viewBox="0 0 900 290" role="img" aria-label="Curva del Hype Cycle con un carrito">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e2543b"/><stop offset=".45" stop-color="#f2a93b"/><stop offset="1" stop-color="#0f6b47"/></linearGradient></defs>
+        <path d="M40 240 C120 240 150 40 260 34 C360 28 360 220 480 226 C600 232 640 140 860 130" fill="none" stroke="#3a2f8a" stroke-width="7" stroke-linecap="round"/>
+        <path id="hpath" d="M40 240 C120 240 150 40 260 34 C360 28 360 220 480 226 C600 232 640 140 860 130" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 2000"/>
+        <g font-family="Inter" font-size="12" font-weight="700" fill="#ffffff" id="marks">
+          <circle cx="90" cy="223" r="8" fill="#241a63" stroke="#e2543b" stroke-width="3"/><text x="52" y="272">E · Chispa</text>
+          <circle cx="260" cy="34" r="8" fill="#241a63" stroke="#f2a93b" stroke-width="3"/><text x="226" y="22">¼ · Fiebre</text>
+          <circle cx="480" cy="226" r="8" fill="#241a63" stroke="#c58a1f" stroke-width="3"/><text x="448" y="262">½ · Bache</text>
+          <circle cx="660" cy="158" r="8" fill="#241a63" stroke="#9fd23a" stroke-width="3"/><text x="628" y="196">¾ · Ruta</text>
+          <circle cx="860" cy="130" r="8" fill="#241a63" stroke="#0f6b47" stroke-width="3"/><text x="790" y="112">F · Tanque lleno</text>
+        </g>
+        <g id="car" transform="translate(40,240)"><g transform="translate(-16,-26)">
+          <rect x="0" y="9" width="32" height="11" rx="4" fill="#ff5ea8"/><path d="M6 9 L10 1 H22 L27 9Z" fill="#ff5ea8"/>
+          <path d="M10 8 L12 3 H16 V8Z M18 8V3H21 L24 8Z" fill="#c6f36b"/>
+          <circle cx="9" cy="21" r="4.5" fill="#c6f36b" stroke="#0c1712" stroke-width="2"/><circle cx="24" cy="21" r="4.5" fill="#c6f36b" stroke="#0c1712" stroke-width="2"/>
+        </g></g>
+      </svg>
+      <div class="caption"><b id="capT">Etapa 0</b><span id="capD">Haz scroll ↓ para arrancar el carrito.</span></div>
+    </div>
+    <div class="ideas">
+      <div class="col no"><h4>✕ Las que soltamos</h4>
+        <div class="idea" data-s="1"><b>IA conversacional</b><small>Un chat más no da razones para volver.</small></div>
+        <div class="idea" data-s="1"><b>Realidad virtual</b><small>Fuera de contexto en una gasolinera.</small></div>
+        <div class="idea" data-s="2"><b>Modificaciones con hardware</b><small>Depende de instalar algo en el auto.</small></div>
+      </div>
+      <div class="col yes"><h4>✓ Las que nos quedamos</h4>
+        <div class="idea" data-s="3"><b>🔮 Modelos predictivos</b><small>Proactivo en lugar de pasivo: “recuerda llenar”.</small></div>
+        <div class="idea" data-s="3"><b>🎮 Gamificación</b><small>Mantiene el interés entre carga y carga.</small></div>
+        <div class="idea" data-s="3"><b>🏅 Badges, logros y retos</b><small>Reconocen la constancia.</small></div>
+        <div class="idea" data-s="4"><b>🤝 Loyalty companion con IA</b><small>Une predicción y juego.</small></div>
+        <div class="idea" data-s="4"><b>🎄 Eventos de temporada con IA</b><small>Retos nuevos y frescos.</small></div>
+      </div>
+    </div>
+  </div></div>
+
+  <h3 class="sh">Dónde cae cada tecnología</h3>
+  <div class="card radar2"><table>
+    <thead><tr><th>Tecnología</th><th>Etapa estimada</th><th>En Rendipuntos</th><th>Veredicto</th></tr></thead>
+    <tbody>
+      <tr><td><b>IA predictiva de consumo</b></td><td><span class="tg ok">Pendiente</span></td><td>Aviso “probablemente te queda poco tanque”</td><td>✅ Entra (datos simulados)</td></tr>
+      <tr><td><b>Gamificación y retos</b></td><td><span class="tg ok">Pendiente</span></td><td>Reto activo, progreso, logros y cupón</td><td>✅ Entra</td></tr>
+      <tr><td><b>Recomendación + geolocalización</b></td><td><span class="tg info">Meseta</span></td><td>Estación recomendada con beneficio del día</td><td>✅ Entra</td></tr>
+      <tr><td><b>IA generativa</b></td><td><span class="tg warn">Valle</span></td><td>Eventos de temporada y mensajes</td><td>🟡 Después (mes 3)</td></tr>
+      <tr><td><b>Telemetría del vehículo</b></td><td><span class="tg err">Pico</span></td><td>Leer el nivel real del tanque</td><td>⏸ Roadmap futuro</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>Por qué gamificación:</b> Gartner recomienda usarla en todo el recorrido para mejorar la retención de programas de lealtad (mayo 2025), y el 27% de la Gen Z y el 25% de los millennials dicen que estos programas no son divertidos (Euromonitor 2025, dato global). Las etapas son una ubicación orientativa del squad, no una clasificación oficial de Gartner.<br><b>Por qué ahora:</b> aprovechamos el momento del Hype Cycle de la gamificación y la IA predictiva para ir un paso por delante del resto.</div>
+
+  </div>
+
+  <!-- 6 TECNOLOGÍAS -->
+  <div class="fp" id="fp-tec">
+    <span class="draft">✍️ BORRADOR DEL SQUAD · AJUSTAR</span>
+    <div class="fh"><h3>Lo que integramos y dónde se nota.</h3><p>Cada tecnología sale de un paso del flujo, no de una lista de moda.</p></div>
+    <div class="tgrid">
+      <div class="card tc reveal"><div class="em">🔮</div><b>Modelo predictivo de consumo</b><p>Estudia patrones de carga y estima cuándo le toca cargar a cada persona.</p><span class="tg ok">PROTOTIPO · DATOS SIMULADOS</span><br><small>Flujo 1 · aviso</small></div>
+      <div class="card tc reveal d1"><div class="em">📍</div><b>Geolocalización y geocercas</b><p>Detecta si pasas cerca de una estación, recomienda la mejor y confirma tu check-in. Sin GPS, eliges ciudad a mano.</p><span class="tg ok">PROTOTIPO</span><br><small>Flujo 1 · mapa y check-in</small></div>
+      <div class="card tc reveal d2"><div class="em">🔔</div><b>Notificaciones proactivas</b><p>Avisos a tiempo, con límite de uno al día y sin molestar de noche.</p><span class="tg ok">PROTOTIPO</span><br><small>Flujo 1 · entrada</small></div>
+      <div class="card tc reveal"><div class="em">🎮</div><b>Motor de gamificación</b><p>Reglas de retos (visibles y escondidos), puntos, niveles y premios.</p><span class="tg ok">PROTOTIPO</span><br><small>Flujo 2 · retos y niveles</small></div>
+      <div class="card tc reveal d1"><div class="em">🏅</div><b>Colección de badges y cromos</b><p>Catálogo de badges y cromos coleccionables, con piezas secretas.</p><span class="tg ok">PROTOTIPO</span><br><small>Flujo 2 · colección</small></div>
+      <div class="card tc reveal d2"><div class="em">🗃️</div><b>Pipeline de datos</b><p>Recolecta cargas, las prepara y alimenta el modelo; la carga real vuelve a entrenarlo.</p><span class="tg warn">PRODUCTO REAL · MES 2</span><br><small>Flujo 1 · por dentro</small></div>
+    </div>
+    <div class="nope reveal"><b>No integramos:</b><span class="p">IA conversacional</span><span class="p">Realidad virtual</span><span class="p">Hardware en el auto</span><span class="p">Escaneo de QR</span><span class="p">Registro sin conexión en cola</span></div>
+
+    <h3 class="sh">Lenguajes de programación que nos ayudan</h3>
+    <div class="langs">
+      <div class="card lg reveal"><span class="lgi">🐍</span><b>Python</b><p>Modelo predictivo y análisis de datos de carga.</p><div class="chips"><span class="pill">pandas</span><span class="pill">scikit-learn</span><span class="pill">notebooks</span></div></div>
+      <div class="card lg reveal d1"><span class="lgi">🟨</span><b>JavaScript / TypeScript</b><p>Prototipo navegable y lógica del juego (retos, puntos, niveles).</p><div class="chips"><span class="pill">React</span><span class="pill">Node.js</span></div></div>
+      <div class="card lg reveal d2"><span class="lgi">🎨</span><b>HTML y CSS</b><p>Pantallas del prototipo funcional y animaciones de los logros.</p><div class="chips"><span class="pill">Figma → código</span></div></div>
+      <div class="card lg reveal"><span class="lgi">🗄️</span><b>SQL</b><p>Historial de cargas, consultas del modelo y reportes de retención.</p><div class="chips"><span class="pill">PostgreSQL</span></div></div>
+      <div class="card lg reveal d1"><span class="lgi">📱</span><b>Swift · Kotlin · Dart</b><p>App móvil real: nativa (Swift, Kotlin) o multiplataforma (Flutter con Dart).</p><span class="tg warn">PRODUCTO REAL</span></div>
+      <div class="card lg reveal d2"><span class="lgi">⚙️</span><b>Python o Node.js en el servidor</b><p>API, tarea programada que evalúa cuándo avisar y envío de push.</p><span class="tg warn">PRODUCTO REAL</span></div>
+    </div>
+    <p class="hint2">Para la Fase 2 nos quedamos con HTML, CSS y JavaScript con datos simulados, y dejamos Python para el modelo real.</p>
+  </div>
+
+  <!-- 7 IAs -->
+  <div class="fp" id="fp-ia">
+    <span class="draft">✍️ BORRADOR DEL SQUAD · LUIGI COMPLETA EL AI LOG</span>
+    <div class="fh"><h3>IA en el producto y en cómo lo construimos.</h3><p>Declaramos las dos: lo que la persona usuaria ve y lo que usamos para llegar hasta aquí.</p></div>
+    <div class="card claude reveal"><div class="cl-h"><span class="cl-i">🧠</span><div><span class="lab">AGENTE PRINCIPAL</span><h4>Claude</h4></div></div>
+      <p>Claude es nuestro agente principal. Nos ayuda a <b>establecer los motores y los agentes</b> que van a vivir dentro del sistema y a construir el prototipo con el squad.</p>
+      <div class="cl-g">
+        <div class="cl-c"><i>🔮</i><b>Motor predictivo</b><span>Diseña las variables, las reglas de aviso y el código del modelo.</span></div>
+        <div class="cl-c"><i>🎮</i><b>Motor de gamificación</b><span>Define retos, badges, cromos, niveles y la conversión a premios.</span></div>
+        <div class="cl-c"><i>🤖</i><b>Agentes del sistema</b><span>Agente de avisos, agente de retos y eventos de temporada, y loyalty companion.</span></div>
+      </div></div>
+    <div class="ia2">
+      <div class="card iacard reveal"><h4>🧩 IA dentro del producto</h4><p>Lo que vive en Rendipuntos.</p>
+        <div class="il"><i>🔮</i><div><b>Predicción de recarga</b><span class="d">Estudia patrones y estima cuándo le toca cargar.</span></div><span class="tg ok">PROTOTIPO</span></div>
+        <div class="il"><i>🔔</i><div><b>Agente de avisos proactivos</b><span class="d">Decide cuándo, dónde y qué avisar según cercanía a una estación.</span></div><span class="tg ok">PROTOTIPO</span></div>
+        <div class="il"><i>🎄</i><div><b>Eventos de temporada generados por IA</b><span class="d">Retos nuevos que mantienen fresca la experiencia.</span></div><span class="tg warn">MES 3</span></div>
+        <div class="il"><i>🤝</i><div><b>Loyalty companion basado en IA</b><span class="d">Une predicción y juego en un acompañante.</span></div><span class="tg warn">MES 3</span></div></div>
+      <div class="card iacard reveal d1"><h4>🛠️ IA para construir el proyecto</h4><p>Cómo trabajamos como squad.</p>
+        <div class="il"><i>🔎</i><div><b>Investigación y síntesis</b><span class="d">Benchmark, reseñas y evidencia del problema.</span></div></div>
+        <div class="il"><i>✍️</i><div><b>Redacción</b><span class="d">Problem statement, solution overview y mensajes de UX Writing.</span></div></div>
+        <div class="il"><i>🧪</i><div><b>Prototipo funcional</b><span class="d">De wireframes a un prototipo navegable hecho con IA.</span></div></div>
+        <div class="il"><i>📓</i><div><b>AI Log</b><span class="d">Herramientas, prompts, aportaciones y decisiones. Herramientas exactas por completar.</span></div><span class="tg todo">EN CURSO</span></div></div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="pp" id="pp-2">
+    <div class="f1head reveal"><div><div class="eyebrow">FASE 2 · FILTRO DEL 14 DIC</div><h3 style="font-size:28px;margin:4px 0">Prototipo funcional.</h3>
+    <p class="sub" style="margin-bottom:0">No se necesita un producto listo para producción: un MVP funcional basta.</p></div>
+    <div><span class="countd" id="count2">…</span></div></div>
+
+    <div class="card pits reveal">
+      <div class="pit-top"><span class="pit-tag">🏁 PIT STOP</span><b>El carrito está en los pits: todo en progreso.</b></div>
+      <div class="pit-lane">
+        <div class="pit-car"><svg viewBox="0 0 64 36" width="118" aria-hidden="true"><rect x="2" y="12" width="58" height="16" rx="7" fill="#ff5ea8"/><path d="M14 12 L21 2 H42 L51 12Z" fill="#ff5ea8"/><path d="M20 11 L24 4.5 H31 V11Z M34 11V4.5H41 L47 11Z" fill="#c6ff5e"/><circle cx="16" cy="29" r="6.5" fill="#c6ff5e" stroke="#0a0624" stroke-width="3"/><circle cx="48" cy="29" r="6.5" fill="#c6ff5e" stroke="#0a0624" stroke-width="3"/><rect x="54" y="17" width="6" height="4" rx="2" fill="#fff6a8"/></svg><span class="wr w1">🔧</span><span class="wr w2">🛠️</span><span class="wr w3">⚙️</span></div>
+        <div class="pit-bays" id="bays"></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:18px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800"><span>ENTREGABLES DEL 14 DIC</span><span>6 en progreso · 0 listos</span></div></div>
+    <div id="d2"></div>
+    <div class="callout reveal"><b>Estamos en pits:</b> los 6 entregables están en progreso. Cuando el prototipo esté listo salimos a pista el 14 de diciembre.</div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="pp" id="pp-3">
+    <div class="lockp reveal"><div class="ico">🔒</div><div class="eyebrow">Próximamente por desbloquear</div><h3>Presentación ejecutiva · jurado sorpresa</h3>
+      <p>Diciembre 2026 · fecha por confirmar. 15 minutos, máximo 2 personas presentan y hay que llegar 5 minutos antes al panel.</p>
+      <div class="chips"><span class="pill">Problem statement</span><span class="pill">Solution overview</span><span class="pill">Hype Cycle</span><span class="pill">Investigación</span><span class="pill">Prototipo</span><span class="pill">Evidencia y validación</span></div>
+      <div class="countd">Fecha por confirmar</div><div class="blur">████ ██████ ███ ████████ ████</div></div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="pp" id="pp-4">
+    <div class="lockp reveal"><div class="ico">👾</div><div class="eyebrow">Próximamente por desbloquear</div><h3>Presentación con cliente · Final boss</h3>
+      <p>Fecha por confirmar. Aquí se juega el efecto WOW: demo del prototipo, feedback y siguientes pasos hacia Config 2027.</p>
+      <div class="countd">Fecha por confirmar</div><div class="blur">████ ██████ ███ ████████ ████</div></div>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="wrap">TEAM LAMCITOS · Anny · Jose · Dave · Luigi — The UX Call 2026. El Hype Cycle se usa como marco adaptado; las ubicaciones tecnológicas son hipótesis del equipo, no clasificaciones oficiales de Gartner.</div></footer>
+
+<script>
+/* ---------- Timeline nav ---------- */
+const NAV=[
+ ['squad','👥','Equipo','LAMcitos'],['calendar','📅','Calendario','Hasta Config'],['roadmap','🗺️','Roadmap','3 meses'],
+ ['mes1','🔍','Mes 1','Hackathon'],['fases','📋','Fases','4 pestañas']
+];
+const ol=document.getElementById('tl');
+NAV.forEach(([id,ic,t,s,lk])=>{const a=document.createElement('a');a.className='node'+(lk?' lock':'');a.href='#'+(lk?'locked':id);a.dataset.id=id;
+ a.innerHTML=`<span class="dot">${lk?'🔒':NAV.indexOf(NAV.find(n=>n[0]===id))+1}</span><b>${t}</b><small>${s}</small>`;
+ const li=document.createElement('li');li.style.display='contents';li.appendChild(a);ol.appendChild(li)});
+const nodes=[...ol.querySelectorAll('.node')];
+const secs=[['squad',0],['calendar',1],['roadmap',2],['mes1',3],['fases',4]].map(([id,i])=>[document.getElementById(id),i]);
+function spy(){
+  let cur=0;secs.forEach(([el,i])=>{if(el.getBoundingClientRect().top<=140)cur=i});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=nodes.length-1;
+  nodes.forEach((n,i)=>{n.classList.toggle('done',i<cur);n.classList.toggle('on',i===cur)});
+}
+
+/* ---------- Reveal on scroll ---------- */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal,.flight').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* ---------- Road 12 semanas ---------- */
+const lanes=[
+ ['🔎 Investigación','c1',[[1,2,'Explorar + Hype'],[3,4,'Validar'],[5,8,'Medir hipótesis',1],[9,12,'Piloto y métricas',1]]],
+ ['🔮 Predictivo','c2',[[1,2,'Concepto + simulación'],[3,4,'Probar'],[5,8,'Datos reales + modelo',1],[9,12,'Afinar en piloto',1]]],
+ ['🎮 Gamificación','c3',[[1,2,'Mecánicas + prototipo'],[3,4,'Probar y pulir'],[5,8,'Juego completo',1],[9,12,'Eventos IA + companion',1]]],
+ ['🎨 Experiencia','c4',[[1,2,'Wireframes y UI'],[3,4,'Pitch'],[5,8,'Design system',1],[9,12,'Demo a cliente',1]]]
+];
+const flags={2:'◆ 7 dic',3:'◆ 14 dic',4:'◆ Jurado',8:'◆ Beta',12:'◆ Cliente'};
+let r=`<div class="rrow"><div></div><div class="rgrid"><div class="rh big" style="grid-column:1/5">MES 1 · HACKATHON</div><div class="rh big x" style="grid-column:5/9">MES 2</div><div class="rh big x" style="grid-column:9/13">MES 3</div></div></div>`;
+r+=`<div class="rrow"><div></div><div class="rgrid">${Array.from({length:12},(_,i)=>`<div class="rh">S${i+1}</div>`).join('')}</div></div>`;
+r+=`<div class="rrow"><div class="rlabel">Hitos</div><div class="rgrid">${Object.entries(flags).map(([w,t])=>`<div class="fl" style="grid-column:${w}">${t}</div>`).join('')}</div></div>`;
+lanes.forEach(([n,c,b])=>{r+=`<div class="rrow"><div class="rlabel">${n}</div><div class="rgrid m1bg">${b.map(([s,e,t,gh])=>`<div class="bar ${c} ${gh?'gh':''}" style="grid-column:${s}/${e+1}">${t}</div>`).join('')}</div></div>`});
+document.getElementById('road').innerHTML=r;
+
+/* ---------- Mini avatars ---------- */
+const col={A:'#e879b0',J:'#5b82d6',D:'#8a6fd1',L:'#d98e1f'};
+const leaders=[0,0,0,0];
+document.querySelectorAll('.mini').forEach((m,i)=>{
+  const lead=['A','A','L','A'][i];
+  m.dataset.m.split(',').forEach(k=>{const s=document.createElement('span');s.textContent=k;s.style.background=col[k];if(k===lead)s.className='lead';m.appendChild(s)});
+});
+
+/* ---------- Fotos del squad ---------- */
+document.querySelectorAll('.photo img').forEach(img=>{
+  const ex=['webp','png','jpg','jpeg'];let i=0;
+  /* [centro-x, centro-y de ojos→barbilla, distancia ojos→barbilla] como fracción de la foto original */
+  const FACE={anny:[.551,.516,.371,.9,0,0],jose:[.474,.74,.46,1.15,10.5,0],dave:[.495,.587,.3265,1.12,10,-1],luigi:[.516,.747,.465,1.1,13,8]};
+  img.onload=()=>{const f=FACE[img.dataset.src.split('/').pop()];if(!f)return;
+    const h=.42*f[3]/f[2]*100,w=h*img.naturalWidth/img.naturalHeight;
+    img.style.cssText=`position:absolute;max-width:none;object-fit:fill;padding:0;right:auto;bottom:auto;width:${w}%;height:${h}%;left:${50+f[5]-f[0]*w}%;top:${54+f[4]-f[1]*h}%`};
+  img.onerror=()=>{i++;if(i<ex.length)img.src=`${img.dataset.src}.${ex[i]}`;else img.remove()};
+  img.src=`${img.dataset.src}.${ex[0]}`;
+});
+
+/* ---------- Calendario ---------- */
+const ev={'2026-11-30':['e1','Registro ✓'],'2026-12-07':['e2','Filtro 1 ✓'],'2026-12-14':['e3','Filtro 2']};
+const dEl=document.getElementById('days');const now=new Date();const todayK=now.toISOString().slice(0,10);
+const start=new Date(2026,10,30);
+for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);
+  const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const c=document.createElement('div');c.className='day';
+  if(d.getMonth()===0)c.className='day off';else{
+    const e=ev[k];c.innerHTML=`${d.getDate()}${e?`<small>${e[1]}</small>`:''}`;
+    if(e)c.classList.add('ev',e[0]);
+    if(k===todayK)c.classList.add('today');else if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))c.classList.add('past');
+  }
+  dEl.appendChild(c)}
+
+/* ---------- Fase 2: entregables (todo en progreso) ---------- */
+const D2=[['UX Writing','contenidos y mensajes',['J'],'Jose'],['UX Design','arquitectura del producto o servicio',['A'],'Anny'],['UI Design','pantallas y criterios visuales',['D'],'Dave'],['Functional prototype','enlace navegable, hecho con IA',['L','D'],'Luigi + Dave'],['AI Log','herramientas, prompts, aportaciones y decisiones',['L'],'Luigi'],['Validation evidence','pruebas y al menos una mejora',['A'],'Anny']];
+const d2=document.getElementById('d2');
+D2.forEach(([t,sub,own,who],i)=>{const c=document.createElement('div');c.className='card dl reveal';
+ c.innerHTML=`<div class="own">${own.map(k=>`<span style="background:${col[k]}">${k}</span>`).join('')}</div><b>${t}</b><p>${sub}</p><p style="margin-top:6px;font-size:12px"><b style="display:inline;font:700 12px Inter;color:var(--ink)">${who}</b></p><div class="wip"><i></i></div><span class="tg warn">🔧 EN PROGRESO</span>`;
+ d2.appendChild(c)});
+document.getElementById('bays').innerHTML=D2.map(([t],i)=>`<div class="bay"><i>${i+1}</i>${t}</div>`).join('');
+document.getElementById('xpbar').style.width='37%';
+(function(){const n=Math.ceil((new Date('2026-12-14T00:00:00')-new Date())/864e5);document.getElementById('count2').textContent=n>0?`Faltan ${n} día${n==1?'':'s'} · 14 dic`:(n===0?'Se entrega hoy · 14 dic':'Fecha del filtro: 14 dic')})();
+
+/* ---------- Pestañas de fases ---------- */
+const pts=[...document.querySelectorAll('.pt')],pps=[...document.querySelectorAll('.pp')];
+function showP(k,scroll){
+  pts.forEach(b=>b.classList.toggle('on',b.dataset.pt===k));
+  pps.forEach(p=>p.classList.toggle('on',p.id==='pp-'+k));
+  if(scroll)document.getElementById('ptabs').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(onScroll,50);
+}
+pts.forEach(b=>b.addEventListener('click',()=>showP(b.dataset.pt,true)));
+function goPhase(k){showP(String(k),true)}
+
+/* ---------- User flow: dos flujos ---------- */
+const FLOWS={
+ 1:{vb:'0 0 830 985',
+  N:{
+   A:['pill',220,10,220,44,'Modelo: ya toca cargar|(según tu patrón)',0],
+   B:['dia',330,120,200,70,'¿Cerca de estación?'],
+   B1:['rect',10,98,150,44,'Aviso por hora|estimada (sin GPS)',0,'blue'],
+   C:['rect',220,200,220,44,'Push proactivo:|“ya toca cargar”',1],
+   D:['dia',330,300,200,70,'¿Abre el aviso?'],
+   D1:['rect',10,278,150,44,'Se registra ignorado|y baja la frecuencia',0,'err'],
+   E:['rect',220,360,220,44,'Inicio: próxima carga|y estación sugerida',2],
+   F:['rect',220,435,220,44,'Estación recomendada|y beneficio del día',3],
+   G:['rect',220,510,220,44,'Cómo llegar|(abre tu app de mapas)',4],
+   H:['rect',220,585,220,44,'Carga y paga|fuera de la app',0,'dash'],
+   I:['dia',330,690,200,70,'¿Llegó a la estación?'],
+   I1:['rect',520,668,270,44,'Recordatorio más tarde|(máx. 1 al día)',0,'blue'],
+   J:['rect',220,770,220,44,'Check-in: “¿Cargaste aquí?”',5],
+   K:['rect',220,845,220,44,'Carga registrada:|puntos y progreso',6],
+   L:['pill',220,920,220,44,'Pasa al Flujo 2:|badges, puntos y premios',0],
+   M:['rect',520,845,270,44,'El modelo aprende|de la carga real',0,'blue']
+  },
+  E:[['M330 54V85'],['M330 155V200','Sí',338,182],['M230 120H160','No',186,113],['M85 142V222H220'],
+   ['M330 244V265'],['M330 335V360','Sí',338,352],['M230 300H160','No',186,293],
+   ['M330 404V435'],['M330 479V510'],['M330 554V585'],['M330 629V655'],
+   ['M430 690H520','No',470,683],['M330 725V770','Sí',338,752],['M330 814V845'],['M330 889V920'],['M440 867H520'],['M790 867H812V32H440']],
+  FR:[
+   ['Paso 1 · Entrada','Aviso proactivo','Luis pasa cerca de una Rendilitros unos días después de su última carga, justo cuando el modelo estima que ya le toca. Recibe una notificación con la estación y el beneficio del día.',
+    `<div style="margin-top:34px;text-align:center;font-size:44px;font-weight:300">🔒</div><div class="wf" style="background:#ffffff1f;color:#fff;border-radius:16px;padding:12px"><div style="font-size:10px;opacity:.75;font-weight:800">RENDILITROS · AHORA</div>Ya casi toca cargar. A 1.2 km hay una Rendilitros con puntos dobles hasta las 14:00.</div>`,'dark'],
+   ['Paso 2 · Inicio','Inicio con tu próxima carga','Al abrir la app ve cuándo le toca cargar según su patrón y su reto activo.',
+    `<h5>Hola, Luis</h5><div class="wf g">🔮 Tu próxima carga: <b>jueves</b><br><span class="mut">según tus últimos 30 días</span></div><div class="wf"><b>Carga 3 veces esta semana</b><div class="dots3" style="margin:8px 0 4px"><i class="f"></i><i class="f"></i><i></i></div>2 de 3</div><div class="wbtn">Ver estación sugerida</div>`],
+   ['Paso 3 · Mapa','Estación recomendada','La estación sugerida aparece destacada en el mapa, con distancia real y el beneficio del día.',
+    `<h5>Estaciones cerca</h5><div class="mapw"><span class="pin" style="left:30%;top:30%">📍</span><span class="pin" style="left:62%;top:55%;font-size:30px">⭐</span><span class="pin" style="left:20%;top:68%">📍</span></div><div class="wf g"><b>Rendilitros · 1.2 km</b><br>Recomendada · puntos dobles hasta las 14:00</div><div class="wbtn">Ver detalle</div>`],
+   ['Paso 4 · Detalle','Cómo llegar','Revisa el beneficio y toca “Cómo llegar”, que abre su app de mapas.',
+    `<h5>Rendilitros · 1.2 km</h5><div class="wf">Precio por litro<div class="wbar" style="margin-top:6px"><i style="width:55%"></i></div></div><div class="wf g">Beneficio del día<br><b>Puntos dobles hasta las 14:00</b></div><div class="wbtn">Cómo llegar</div><div class="mut" style="text-align:center">Abre tu app de mapas</div>`],
+   ['Paso 5 · Check-in','¿Cargaste aquí?','Cuando la geocerca detecta que llegó, la app pregunta con un toque. Si carga y paga fuera de la app, solo confirma.',
+    `<div class="ctr" style="margin-top:30px">📍</div><h5 style="text-align:center">¿Cargaste aquí?</h5><div class="mut" style="text-align:center">Rendilitros · Av. Norte</div><div class="wbtn" style="margin-top:10px">Sí, registrar mi carga</div><div class="wbtn o">Todavía no</div>`],
+   ['Paso 6 · Confirmación','Carga registrada','Ve los puntos ganados, su reto avanzando y que su patrón se actualizó. Aquí empieza el flujo 2.',
+    `<div class="ctr" style="margin-top:16px">✅</div><h5 style="text-align:center">Carga registrada</h5><div class="wf g" style="text-align:center"><b style="font-size:18px">+ puntos ganados</b></div><div class="wf"><b>Carga 3 veces esta semana</b><div class="dots3" style="margin:8px 0 4px"><i class="f"></i><i class="f"></i><i class="f"></i></div>3 de 3</div><div class="wf a">🔮 Tu patrón se actualizó</div>`]
+  ]},
+ 2:{vb:'0 0 830 730',
+  N:{
+   A:['pill',220,10,220,44,'Carga registrada|(viene del Flujo 1)',0],
+   B:['rect',220,85,220,44,'Inicio: suma puntos|y avanza tus retos',1],
+   R:['rect',520,85,270,44,'Retos escondidos activos|(no se ven hasta lograrlos)',2,'hid'],
+   C:['dia',330,200,200,70,'¿Cumpliste un reto?'],
+   C1:['rect',10,178,150,44,'Sigues avanzando:|ves lo que falta',0,'blue'],
+   D:['rect',220,260,220,44,'¡Nuevo badge o cromo!',3],
+   E:['rect',220,335,220,44,'Colección de cromos|y nivel actual',4],
+   F:['dia',330,450,200,70,'¿Subiste de nivel?'],
+   F1:['rect',10,428,150,44,'Sigues acumulando|puntos',0,'blue'],
+   G:['rect',220,510,220,44,'Catálogo de premios:|descuento, café, producto',5],
+   I:['rect',220,585,220,44,'Cupón en el Monedero|y canje en estación',6],
+   J:['pill',220,660,220,44,'Vuelve al Flujo 1:|el ciclo continúa',0]
+  },
+  E:[['M330 54V85'],['M330 129V165'],['M440 107H520'],['M655 129V200H430'],['M230 200H160','No',186,193],['M330 235V260','Sí',338,252],
+   ['M330 304V335'],['M330 379V415'],['M230 450H160','No',186,443],['M330 485V510','Sí',338,502],['M330 554V585'],['M330 629V660']],
+  FR:[
+   ['Paso 1 · Inicio','Nivel, puntos y retos','Después de cargar, Luis ve su nivel, su barra de puntos y su reto activo. También ve que hay un reto secreto esperándolo.',
+    `<h5>Nivel 3</h5><div class="mut">1,250 pts · faltan 250 para el nivel 4</div><div class="wbar"><i style="width:80%"></i></div><div class="wf"><b>Carga 3 veces esta semana</b><div class="dots3" style="margin:8px 0 4px"><i class="f"></i><i class="f"></i><i></i></div>2 de 3</div><div class="wf a">🔒 Reto secreto disponible</div><div class="wbtn">Ver mis retos</div>`],
+   ['Paso 2 · Retos','Retos visibles y escondidos','Los retos visibles muestran el avance. Los escondidos solo dan una pista y se revelan al lograrlos: “carga en estas 3 estaciones” o “carga más de 1 vez en un día”.',
+    `<h5>Mis retos</h5><div class="wf g"><b>Visible</b> · 3 cargas en la semana<br>2 de 3</div><div class="wf a">🕵️ <b>Secreto 1</b><br>Pista: tres estaciones te esperan<div class="dots3" style="margin-top:6px"><i class="f"></i><i></i><i></i></div></div><div class="wf a">🕵️ <b>Secreto 2</b><br>???</div>`],
+   ['Paso 3 · Logro','¡Nuevo cromo!','Al completar un reto, un cromo aparece en pantalla con una celebración. Los secretos se revelan en este momento.',
+    `<div class="ctr" style="margin-top:14px">🎉</div><h5 style="text-align:center">¡Desbloqueaste un cromo!</h5><div class="wf g" style="text-align:center;padding:20px"><div style="font-size:42px">🧭</div><b>Explorador</b><br>Cargaste en 3 estaciones</div><div class="wbtn" style="margin-top:auto">Ver mi colección</div>`],
+   ['Paso 4 · Colección','Colección de cromos y badges','La colección muestra lo que ya tiene y lo que falta. Las piezas bloqueadas son una razón para volver.',
+    `<h5>Mi colección</h5><div class="mut">4 de 12 cromos</div><div class="crgrid2"><div class="cr">🥇</div><div class="cr">🧭</div><div class="cr">⚡</div><div class="cr">🔥</div><div class="cr lock">?</div><div class="cr lock">?</div><div class="cr lock">?</div><div class="cr lock">?</div><div class="cr lock">🔒</div></div><div class="wf a">Siguiente: Madrugador</div>`],
+   ['Paso 5 · Premios','Puntos que se vuelven premios reales','Los puntos y el nivel se canjean por premios reales: descuentos por litro, cupones en la tienda y premios mayores por nivel. Los valores son ejemplos.',
+    `<h5>Premios</h5><div class="mut">Tienes 1,250 pts · ejemplos</div><div class="wf g">💸 <b>$1 menos por litro</b><br>500 pts · próxima carga</div><div class="wf">☕ <b>Café en tienda</b><br>300 pts</div><div class="wf a">🎁 <b>Premio mayor</b><br>🔒 Se abre en nivel 5</div><div class="wbtn">Canjear</div>`],
+   ['Paso 6 · Monedero','Cupón listo','El cupón queda en el Monedero para canjearlo en la siguiente visita. Aviso 48 horas antes de vencer; los vencidos pasan a un historial.',
+    `<h5>Monedero</h5><div class="wf g"><b>🎟️ $1 menos por litro</b><br>Listo para tu próxima carga</div><div class="wf a">Aviso 48 h antes de vencer</div><div class="mut">Historial</div><div class="wf" style="opacity:.6">Cupones vencidos (no desaparecen)</div>`]
+  ]}
+};
+let FK=1,cur=0,FR=FLOWS[1].FR;
+function drawFlow(k){
+  const svg=document.getElementById('flowsvg'),{N,E,vb}=FLOWS[k];svg.setAttribute('viewBox',vb);
+  let h='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fa398"/></marker></defs>';
+  E.forEach(([d,l,lx,ly,an])=>{h+=`<path class="fedge" d="${d}" marker-end="url(#ar)"/>`;if(l)h+=`<text class="flb" x="${lx}" y="${ly}"${an?` text-anchor="${an}"`:''}>${l}</text>`});
+  Object.entries(N).forEach(([id,[t,x,y,w,hh,txt,step,cls]])=>{
+    const fill=cls==='err'?'#fdeeea':cls==='blue'?'#e6eefb':cls==='hid'?'#efe9ff':'#fff';
+    const stroke=cls==='err'?'#e2543b':cls==='blue'?'#5b82d6':cls==='hid'?'#8b6bff':'#8fa398';
+    const lines=txt.split('|');const cx=x+(t==='dia'?0:w/2),cy=t==='dia'?y:y+hh/2;
+    const dark=t==='pill';let sh='';
+    if(t==='dia'){sh=`<path class="dm" d="M${x-100} ${y}L${x} ${y-35}L${x+100} ${y}L${x} ${y+35}Z" fill="#fffaf0" stroke="#f2a93b" stroke-width="1.8"/>`}
+    else{sh=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${dark?22:10}" fill="${dark?'#14103a':fill}" stroke="${dark?'#c6ff5e':stroke}" stroke-width="1.8"${cls==='dash'||cls==='hid'?' stroke-dasharray="6 4"':''}/>`}
+    const tx=lines.map((l,i)=>`<tspan x="${cx}" dy="${i?14:(lines.length>1?-2:4)}">${l}</tspan>`).join('');
+    let g=`<g class="fn" data-step="${step||0}" ${step?'tabindex="0"':''}>${sh}<text class="ftx" ${dark?'style="fill:#c6ff5e"':''} x="${cx}" y="${t==='dia'?cy+4:cy+(lines.length>1?-1:4)}">${t==='dia'?txt:tx}</text>`;
+    if(step){const bx=t==='dia'?x+62:x+8,by=t==='dia'?y-20:y;g+=`<circle class="fbd" cx="${bx}" cy="${by}" r="11"/><text class="fbt" x="${bx}" y="${by+4}">${step}</text>`}
+    h+=g+'</g>';
+  });
+  svg.innerHTML=h;
+  svg.querySelectorAll('.fn').forEach(n=>{const go=()=>{const st=+n.dataset.step;if(st)goF(st-1)};n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+}
+function paintFrame(){
+  const f=FR[cur];const sc=document.getElementById('phscr');
+  sc.className='scr'+(f[4]==='dark'?' dark':'');sc.innerHTML=f[3];
+  document.getElementById('wtag').textContent=f[0];document.getElementById('wtitle').textContent=f[1];document.getElementById('wtext').textContent=f[2];
+  document.querySelectorAll('#wdots button').forEach((b,i)=>b.classList.toggle('on',i===cur));
+  document.querySelectorAll('.fn').forEach(n=>n.classList.toggle('sel',+n.dataset.step===cur+1));
+  document.getElementById('wprev').disabled=cur===0;document.getElementById('wnext').disabled=cur===FR.length-1;
+}
+function goF(i){cur=Math.max(0,Math.min(FR.length-1,i));paintFrame()}
+function selectFlow(k){
+  FK=k;FR=FLOWS[k].FR;cur=0;drawFlow(k);
+  const d=document.getElementById('wdots');d.innerHTML='';
+  FR.forEach((f,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=f[1];b.addEventListener('click',()=>goF(i));d.appendChild(b)});
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',+b.dataset.fl===k));
+  document.querySelectorAll('.fx').forEach(p=>p.classList.toggle('on',p.id==='fx-'+k));
+  paintFrame();setTimeout(onScroll,50);
+}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>selectFlow(+b.dataset.fl)));
+document.getElementById('wprev').addEventListener('click',()=>goF(cur-1));document.getElementById('wnext').addEventListener('click',()=>goF(cur+1));
+selectFlow(1);
+
+/* ---------- Mundo: rutas hacia San Francisco ---------- */
+(function(){
+  const svg=document.getElementById('globe');if(!svg)return;
+  const R=240,CX=320,CY=262,la0=20*Math.PI/180,lo0=-100*Math.PI/180,D=Math.PI/180;
+  const P=(lat,lon,k=1)=>{const f=lat*D,l=lon*D;return{x:CX+R*k*Math.cos(f)*Math.sin(l-lo0),y:CY-R*k*(Math.cos(la0)*Math.sin(f)-Math.sin(la0)*Math.cos(f)*Math.cos(l-lo0)),v:Math.sin(la0)*Math.sin(f)+Math.cos(la0)*Math.cos(f)*Math.cos(l-lo0)>0}};
+  let h=`<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#9a8fff" stroke-width="1.6"/>`;
+  const line=(pts)=>{let d='',pen=false;pts.forEach(p=>{if(p.v){d+=(pen?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1);pen=true}else pen=false});return d};
+  for(let lo=-180;lo<180;lo+=30){const pts=[];for(let la=-90;la<=90;la+=3)pts.push(P(la,lo));h+=`<path d="${line(pts)}" fill="none" stroke="#6f63d8" stroke-opacity=".38" stroke-width=".9"/>`}
+  for(let la=-60;la<=60;la+=30){const pts=[];for(let lo=-180;lo<=180;lo+=3)pts.push(P(la,lo));h+=`<path d="${line(pts)}" fill="none" stroke="#6f63d8" stroke-opacity=".38" stroke-width=".9"/>`}
+  const SF=[37.8,-122.4];
+  const vec=(la,lo)=>[Math.cos(la*D)*Math.cos(lo*D),Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D)];
+  const arc=(a,b,amp)=>{const A=vec(...a),B=vec(...b),om=Math.acos(A[0]*B[0]+A[1]*B[1]+A[2]*B[2]);const pts=[];
+    for(let i=0;i<=40;i++){const t=i/40,s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om);const v=[0,1,2].map(j=>s1*A[j]+s2*B[j]);
+      pts.push(P(Math.asin(v[2])/D,Math.atan2(v[1],v[0])/D))}
+    const p0=pts[0],p1=pts[40],dx=p1.x-p0.x,dy=p1.y-p0.y,L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;
+    return pts.map((p,i)=>{const o=amp*Math.sin(Math.PI*i/40);return(i?'L':'M')+(p.x+nx*o).toFixed(1)+' '+(p.y+ny*o).toFixed(1)}).join('')};
+  const people=[
+   {id:'aD',c:'#a68bff',from:[14.6,-90.5],b:-70,k:'D'},{id:'aL',c:'#ffc43d',from:[14.6,-90.5],b:-28,k:'L'},
+   {id:'aJ',c:'#4dc7ff',from:[14.1,-87.2],b:-45,k:'J'},{id:'aA',c:'#ff5ea8',from:[9.0,-79.5],b:-60,k:'A'}];
+  people.forEach(p=>{h+=`<path id="${p.id}" d="${arc(p.from,SF,p.b)}" fill="none" stroke="${p.c}" stroke-width="2.4" stroke-dasharray="7 6" stroke-linecap="round"/>`});
+  const sf=P(...SF);
+  h+=`<g><circle cx="${sf.x}" cy="${sf.y}" r="15" fill="#ff5c7a" fill-opacity=".25"><animate attributeName="r" values="8;22;8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${sf.x}" cy="${sf.y}" r="7" fill="#ff5c7a" stroke="#fff" stroke-width="2"/></g>`;
+  h+=`<g transform="translate(${sf.x-6},${sf.y-62})"><rect width="212" height="40" rx="12" fill="#c6ff5e"/><text x="106" y="17" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="14" fill="#14103a">Config 2027</text><text x="106" y="32" text-anchor="middle" font-family="Inter" font-weight="700" font-size="10.5" fill="#14103a">San Francisco, California</text></g>`;
+  const lab=[
+   {p:[14.6,-90.5],t:'Guatemala',who:['D','L'],dx:-150,dy:70,f:'🇬🇹'},
+   {p:[14.1,-87.2],t:'Honduras',who:['J'],dx:90,dy:-40,f:'🇭🇳'},
+   {p:[9.0,-79.5],t:'Panamá',who:['A'],dx:80,dy:40,f:'🇵🇦'}];
+  const cc2={A:'#ff5ea8',J:'#4dc7ff',D:'#a68bff',L:'#ffc43d'};
+  lab.forEach(l=>{const q=P(...l.p),lx=q.x+l.dx,ly=q.y+l.dy;
+    h+=`<path d="M${q.x} ${q.y}L${lx} ${ly}" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><circle cx="${q.x}" cy="${q.y}" r="5.5" fill="#fff" stroke="#14103a" stroke-width="2"/>`;
+    const w=112+l.who.length*22;
+    h+=`<g transform="translate(${l.dx<0?lx-w:lx},${ly-15})"><rect width="${w}" height="30" rx="15" fill="#14103a" stroke="#6f63d8" stroke-width="1.5"/><text x="12" y="20" font-family="Inter" font-weight="800" font-size="12" fill="#fff">${l.f} ${l.t}</text>${l.who.map((k,i)=>`<circle cx="${w-16-(l.who.length-1-i)*20}" cy="15" r="9" fill="${cc2[k]}"/><text x="${w-16-(l.who.length-1-i)*20}" y="19" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="10" fill="#14103a">${k}</text>`).join('')}</g>`});
+  h+=`<g><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#aL"/></animateMotion><path d="M11 0L-7 -8L-3.5 0L-7 8Z" fill="#fff" stroke="#14103a" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+  svg.innerHTML=h;
+})();
+
+/* ---------- Pestañas de la Fase 1 ---------- */
+const fts=[...document.querySelectorAll('.ft')],fps=[...document.querySelectorAll('.fp')];
+function showF(k,scroll){
+  fts.forEach(b=>b.classList.toggle('on',b.dataset.ft===k));
+  fps.forEach(p=>p.classList.toggle('on',p.id==='fp-'+k));
+  if(scroll)document.getElementById('ftabs').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(onScroll,50);
+}
+fts.forEach(b=>b.addEventListener('click',()=>showF(b.dataset.ft,true)));
+
+/* ---------- Carrito Hype Cycle ---------- */
+let HY=null;
+function hype(){
+  if(HY)return HY;
+  const path=document.getElementById('hpath');const L=path.getTotalLength();
+  const marks=[[90,223],[260,34],[480,226],[660,158],[860,130]];
+  const mlen=marks.map(([x,y])=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=2){const p=path.getPointAtLength(l),d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=l}}return best});
+  HY={path,L,mlen,car:document.getElementById('car'),scroller:document.getElementById('hscroll'),
+    ideas:[...document.querySelectorAll('.idea')],circles:[...document.querySelectorAll('#marks circle')]};
+  return HY;
+}
+const caps=[['E · Chispa','Detonante: detectamos señales y tecnologías.'],['¼ · Fiebre','Pico: todo parece posible… y soltamos lo que no aguanta.'],['½ · Bache','Valle: llegan los costos y los límites.'],['¾ · Ruta','Pendiente: lo que sí funciona toma forma.'],['F · Tanque lleno','Meseta: valor demostrable.']];
+const cc=['#e2543b','#f2a93b','#c58a1f','#9fd23a','#0f6b47'];
+function car_(){
+  if(!document.getElementById('fp-hy').offsetParent)return;
+  const h=hype(),rc=h.scroller.getBoundingClientRect(),total=rc.height-innerHeight+96;
+  if(total<=0)return;
+  const p=Math.max(0,Math.min(1,(96-rc.top)/total));
+  const len=p*h.L,a=h.path.getPointAtLength(len),b=h.path.getPointAtLength(Math.min(len+3,h.L));
+  h.car.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`);
+  h.path.setAttribute('stroke-dasharray',`${len} ${h.L+10}`);
+  let idx=-1;h.mlen.forEach((l,i)=>{if(len>=l-1)idx=i});
+  h.circles.forEach((c,i)=>c.setAttribute('fill',i<=idx?cc[i]:'#241a63'));
+  document.getElementById('capT').textContent=idx<0?'Etapa 0':caps[idx][0];
+  document.getElementById('capD').textContent=idx<0?'Haz scroll ↓ para arrancar el carrito.':caps[idx][1];
+  h.ideas.forEach(i=>i.classList.toggle('show',+i.dataset.s<=idx));
+}
+function reveal_(){document.querySelectorAll('.reveal:not(.in),.flight:not(.in),.lk:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight*.95)e.classList.add('in')})}
+function onScroll(){spy();car_();reveal_()}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>
