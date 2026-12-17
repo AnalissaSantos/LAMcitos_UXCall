@@ -230,6 +230,16 @@ button[disabled]{opacity:.4;pointer-events:none}
   #status .notch{display:none}
   #demoTog{top:8px;right:auto;left:50%;transform:translateX(-50%)}
 }
+/* splash */
+#splash{position:absolute;inset:0;z-index:200;display:block;color:#fff;background:radial-gradient(95% 60% at 0% 0%,#22B8D8 0%,rgba(34,184,216,0) 72%),radial-gradient(95% 55% at 100% 100%,#109AAC 0%,rgba(16,154,172,0) 72%),linear-gradient(165deg,#0A5FA8 0%,#0773B5 55%,#0773B5 100%);transition:opacity .3s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .splash-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:18px}
+#splash .splash-logo{width:112px;height:112px;object-fit:contain;filter:brightness(0) invert(1)}
+#splash .splash-name{font-family:var(--disp);font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1}
+#splash .splash-brand{font-size:12px;font-weight:600;letter-spacing:.5em;padding-left:.5em;opacity:.85}
+#splash .splash-legal{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:11px;opacity:.7}
+body:has(#splash) #demoTog{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}}
 </style>
 </head>
 <body>
@@ -246,6 +256,14 @@ button[disabled]{opacity:.4;pointer-events:none}
 </defs></svg>
 <button id="demoTog" data-a="demoTog">⚙ DEMO</button>
 <div id="phone"><div id="screen">
+  <div id="splash" role="img" aria-label="Rendipuntos de Rendilitros">
+    <div class="splash-center">
+      <img class="splash-logo" id="splashLogo" alt="">
+      <div class="splash-name">Rendipuntos</div>
+      <div class="splash-brand">RENDILITROS</div>
+    </div>
+    <div class="splash-legal">© 2026 Rendilitros. Todos los derechos reservados.</div>
+  </div>
   <div id="status"><span>9:41</span><div class="notch"></div><span class="sig">●●●● 5G ▮</span></div>
   <div id="view"></div>
   <nav id="nav"></nav>
@@ -1446,7 +1464,15 @@ function renderDemo(){
 if(state.onboarded&&!state.vehicles.length)state.onboarded=false;
 if(state.onboarded)ui.stage='app';
 render(false);
-if(state.onboarded)setTimeout(checkNotifs,900);
+/* Splash: se muestra ~1.5 s al abrir y se desvanece (300 ms) hacia la pantalla que toque */
+const SPLASH_MS=1500;
+(()=>{const sp=$('#splash');if(!sp)return;$('#splashLogo').src=LOGOS.app;
+  setTimeout(()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){sp.remove();return}
+    sp.classList.add('out');sp.addEventListener('transitionend',()=>sp.remove(),{once:true});setTimeout(()=>sp.remove(),400);
+  },SPLASH_MS);
+})();
+if(state.onboarded)setTimeout(checkNotifs,SPLASH_MS+900);
 </script>
 </body>
 </html>
