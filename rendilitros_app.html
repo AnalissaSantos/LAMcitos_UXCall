@@ -162,7 +162,7 @@ h1,h2,h3,p{margin:0}
 .kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .kv span:first-child{color:var(--mut)}
 .kv b{display:flex;gap:6px;align-items:center}
-#push{position:absolute;top:48px;left:12px;right:12px;z-index:95;background:#1b2552f2;backdrop-filter:blur(18px);border:1px solid #ffffff22;border-radius:20px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.2,1);box-shadow:0 14px 40px #0009;text-align:left}
+#push{position:absolute;top:48px;left:12px;right:12px;z-index:95;background:#1b2552f2;backdrop-filter:blur(18px);border:1px solid #ffffff22;border-radius:20px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;transform:translateY(calc(-100% - 60px));transition:transform .45s cubic-bezier(.2,.9,.2,1);box-shadow:0 14px 40px #0009;text-align:left}
 #push.on{transform:none}
 #push b{font-size:13px}#push p{font-size:12px;color:#c4cbed;margin-top:2px;line-height:1.35}
 #toast{position:absolute;left:50%;bottom:98px;transform:translate(-50%,20px);background:#e9edff;color:#0c1230;font-weight:700;font-size:12.5px;padding:10px 16px;border-radius:99px;z-index:99;opacity:0;pointer-events:none;transition:.3s;max-width:88%;text-align:center}
@@ -228,6 +228,7 @@ button[disabled]{opacity:.4;pointer-events:none}
   #phone{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none}
   #screen{border-radius:0}
   #status .notch{display:none}
+  #demoTog{top:8px;right:auto;left:50%;transform:translateX(-50%)}
 }
 </style>
 </head>
@@ -1277,6 +1278,7 @@ function go(r){ui.route=r;if(r==='discover'&&!ui.disc.fuel&&primary())ui.disc.fu
 const A={
  route(d){go(d.r)},
  demoTog(){ui.demo=!ui.demo;$('#demo').classList.toggle('on',ui.demo)},
+ closeDemo(){if(ui.demo)A.demoTog()},
  /* auth */
  authGo(d){ui.auth.step=d.s;ui.auth.mode=d.s==='login'?'login':'new';render(false)},
  authBack(){const a=ui.auth;a.step=a.step==='otp'?(a.mode==='login'?'login':'reg'):'welcome';a.otp='';render(false)},
@@ -1399,10 +1401,19 @@ const A={
  demoLogout(){Q.length=0;ui.full=null;renderFull();if(ui.qr)closeQR();if(ui.sheet)closeSheet();state.onboarded=false;state.vehicles=[];ui.stage='auth';ui.auth.step='welcome';ui.auth.otp='';ui.ob=newOb();ui.route='home';save();render(false)}
 };
 function afterVf(){if(ui.sheet&&ui.sheet.kind==='vehicle')renderSheet();else render(true);updVf()}
+// Panel DEMO en pantallas angostas: se cierra al tocar fuera o con Escape (el panel tapa su propio botón)
+const demoOverlay=()=>ui.demo&&matchMedia('(max-width:900px)').matches;
+document.addEventListener('click',e=>{
+  if(demoOverlay()&&!e.target.closest('#demo,[data-a="demoTog"]')){e.stopPropagation();e.preventDefault();A.closeDemo()}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&demoOverlay())A.closeDemo()});
 document.addEventListener('click',e=>{
   if(e.target.id==='sheetL'){closeSheet();return}
   const el=e.target.closest('[data-a]');if(!el)return;
+  // Al simular la lectura del QR desde el panel, ciérralo para que se vea el resultado
+  const qrDemo=demoOverlay()&&(el.dataset.a==='qrScan'||el.dataset.a==='qrFail')&&!!el.closest('#demo');
   const f=A[el.dataset.a];if(f)f(el.dataset,el,e);
+  if(qrDemo)A.closeDemo();
 });
 document.addEventListener('input',e=>{
   const t=e.target;
