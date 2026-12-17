@@ -1210,7 +1210,7 @@ a.gobtn{text-decoration:none}
     <div class="d2p" id="d2p-ai">
       <div class="own2"><span style="background:#d98e1f">L</span> Lidera Luigi</div>
       <span class="draft">✍️ GENERADO DEL HISTORIAL DE CLAUDE · LUIGI CONFIRMA LAS DECISIONES</span>
-      <div class="protocta" style="grid-template-columns:1fr auto;padding:16px 20px"><div class="pc-l"><span class="pc-ic">📓</span><div><span class="lab">AI LOG COMPLETO</span><p style="margin:2px 0 0">16 entradas de 2 sesiones, con errores de la IA y límites. Está en el archivo <b>ai_log.md</b>.</p></div></div><div class="pc-r"><a class="gobtn big" href="ai_log.md" target="_blank" rel="noopener">Abrir AI Log ↗</a></div></div>
+      <div class="protocta" style="grid-template-columns:1fr auto;padding:16px 20px"><div class="pc-l"><span class="pc-ic">📓</span><div><span class="lab">AI LOG COMPLETO</span><p style="margin:2px 0 0">16 entradas de 2 sesiones, con errores de la IA y límites. Está en el archivo <b>ai_log.md</b>.</p></div></div><div class="pc-r"><a class="gobtn big" href="https://github.com/AnalissaSantos/LAMcitos_UXCall/blob/main/ai_log.md" target="_blank" rel="noopener">Abrir AI Log ↗</a></div></div>
       <div class="card radar2 mcw"><table>
         <thead><tr><th>Herramienta</th><th>Para qué la usamos</th><th>Prompt (resumen)</th><th>Aportación</th><th>Decisión del squad</th></tr></thead>
         <tbody>
@@ -1270,14 +1270,24 @@ NAV.forEach(([id,t,sub],i)=>{const a=document.createElement('a');a.className='no
  const li=document.createElement('li');li.style.display='contents';li.appendChild(a);ol.appendChild(li)});
 const nodes=[...ol.querySelectorAll('.node')];
 function spy(){}
-function showView(v,scroll){
+/* Enlaces antiguos (#squad, #mes1…) apuntan a secciones: se abre la vista que las contiene */
+const SEC2VIEW={squad:'equipo',calendar:'roadmap',roadmap:'roadmap',mes1:'roadmap',fases:'f1'};
+function routeHash(scroll){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(NAV.some(n=>n[0]===h)){showView(h,scroll);return}
+  const v=SEC2VIEW[h];
+  if(!v){showView('equipo',scroll);return}
+  showView(v,false,h);
+  setTimeout(()=>{const el=document.getElementById(h);if(el)window.scrollTo(0,el.getBoundingClientRect().top+scrollY-70)},80);
+}
+function showView(v,scroll,keepHash){
   if(!NAV.some(n=>n[0]===v))v='equipo';
   const show={squad:v==='equipo',calendar:v==='roadmap',roadmap:v==='roadmap',mes1:v==='roadmap',fases:v==='f1'||v==='f2'};
   Object.entries(show).forEach(([id,on])=>{document.getElementById(id).style.display=on?'':'none'});
   showP(v==='f2'?'2':'1');
   nodes.forEach(n=>{n.classList.toggle('on',n.dataset.id===v);n.setAttribute('aria-current',n.dataset.id===v?'page':'false')});
   if(scroll)window.scrollTo(0,document.querySelector('.hero').getBoundingClientRect().bottom+scrollY);
-  try{history.replaceState(null,'','#'+v)}catch(e){}
+  try{history.replaceState(null,'','#'+(keepHash||v))}catch(e){}
   setTimeout(onScroll,60);
 }
 
@@ -1301,7 +1311,6 @@ document.getElementById('road').innerHTML=r;
 
 /* ---------- Mini avatars ---------- */
 const col={A:'#e879b0',J:'#5b82d6',D:'#8a6fd1',L:'#d98e1f'};
-const leaders=[0,0,0,0];
 document.querySelectorAll('.mini').forEach((m,i)=>{
   const lead=['A','A','L','A'][i];
   m.dataset.m.split(',').forEach(k=>{const s=document.createElement('span');s.textContent=k;s.style.background=col[k];if(k===lead)s.className='lead';m.appendChild(s)});
@@ -1321,7 +1330,7 @@ document.querySelectorAll('.photo img').forEach(img=>{
 
 /* ---------- Calendario ---------- */
 const ev={'2026-11-30':['e1','Registro ✓'],'2026-12-07':['e2','Filtro 1 ✓'],'2026-12-16':['e3','Filtro 2']};
-const dEl=document.getElementById('days');const now=new Date();const todayK=now.toISOString().slice(0,10);
+const dEl=document.getElementById('days');const now=new Date();const todayK=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const start=new Date(2026,10,30);
 for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);
   const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1334,7 +1343,6 @@ for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);
   dEl.appendChild(c)}
 
 /* ---------- Fase 2: entregables (todo en progreso) ---------- */
-const D2=[['UX Writing','contenidos y mensajes',['J'],'Jose'],['UX Design','arquitectura del producto o servicio',['A'],'Anny'],['UI Design','pantallas y criterios visuales',['D'],'Dave'],['Functional prototype','enlace navegable, hecho con IA',['L','D'],'Luigi + Dave'],['AI Log','herramientas, prompts, aportaciones y decisiones',['L'],'Luigi'],['Validation evidence','pruebas y al menos una mejora',['A'],'Anny']];
 document.getElementById('xpbar').style.width='37%';
 const d2ts=[...document.querySelectorAll('.d2t')],d2ps=[...document.querySelectorAll('.d2p')];
 d2ts.forEach(b=>b.addEventListener('click',()=>{d2ts.forEach(x=>x.classList.toggle('on',x===b));d2ps.forEach(p=>p.classList.toggle('on',p.id==='d2p-'+b.dataset.d));setTimeout(onScroll,50)}));
@@ -1534,7 +1542,8 @@ function car_(){
 function reveal_(){document.querySelectorAll('.reveal:not(.in),.flight:not(.in),.lk:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight*.95)e.classList.add('in')})}
 function onScroll(){spy();car_();reveal_()}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-showView(location.hash.slice(1),false);
+routeHash(false);
+addEventListener('hashchange',()=>routeHash(true));
 </script>
 </body>
 </html>

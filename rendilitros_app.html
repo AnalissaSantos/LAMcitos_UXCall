@@ -342,9 +342,9 @@ const CATS=[['all','Todos'],['fuel','Combustible'],['tienda','Tienda'],['auto','
 const KEY='rendilitros.proto.v2';
 const DEF=()=>({v:2,onboarded:false,name:'',account:null,vehicles:[],brandPref:null,howCharge:null,whenCharge:null,drive:null,permAsked:false,loc:false,
  notif:{predict:true,offer:true,price:true,badge:true,recover:true},
- rp:0,earned:0,pesos:0,reading:null,baseDay:Math.floor(Date.now()/864e5),offset:0,epoch:0,charges:[],badges:{},hidden:{},saved:[],alerts:{},
+ rp:0,earned:0,pesos:0,reading:null,baseDay:Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),offset:0,epoch:0,charges:[],badges:{},hidden:{},saved:[],alerts:{},
  benefits:[],myRewards:[],convLog:[],inbox:[],sent:{},priceAdj:{},priceChange:null,scenario:'regular',seq:10});
-let state=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2)return s}catch(e){}return DEF()})();
+let state=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2){const d=DEF();return{...d,...s,notif:{...d.notif,...(s.notif||{})}}}}catch(e){}return DEF()})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const today=()=>state.baseDay+state.offset;
 const newOb=()=>({step:0,d:{vf:{},brandPref:null,howCharge:null,whenCharge:null,drive:null,perm:{loc:true,notif:true}}});
@@ -498,13 +498,13 @@ function previewCharge(t,vehId){
   const pm=s.promo&&s.promo.mult&&promoFuelOk(s,t.fuel)?s.promo.mult:1;
   const mult=Math.max(m?m.mult:1,pm);
   if(pm>1)notes.push('Oferta de estación: '+pm+'x Rendipuntos');
-  if(m&&m.mult>=pm)notes.push((m.label||'Multiplicador')+': '+m.mult+'x Rendipuntos');
+  if(m&&m.mult>pm)notes.push((m.label||'Multiplicador')+': '+m.mult+'x Rendipuntos');
   let rp=rpFor(amount)*mult;
   const promo=!!s.promo&&promoFuelOk(s,t.fuel)&&(!s.promo.minL||t.liters>=s.promo.minL);
   if(promo&&s.promo.bonusRp){rp+=s.promo.bonusRp;notes.push('Oferta de estación: +'+s.promo.bonusRp+' Rendipuntos')}
   const gift=promo&&s.promo.gift?s.promo.gift:null;if(gift)notes.push('Obsequio: '+gift);
   if(s.promo&&s.promo.perL&&promoFuelOk(s,t.fuel))notes.push('Oferta en precio: −$'+s.promo.perL.toFixed(2)+'/L (ya incluida en tu ticket)');
-  return{amount,disc,pesosUsed,mult,rp,notes,promo,gift,full:!!v&&t.liters>=v.tank*.9,usedMult:m&&m.mult>=pm?m:null,usedDisc:d||null};
+  return{amount,disc,pesosUsed,mult,rp,notes,promo,gift,full:!!v&&t.liters>=v.tank*.9,usedMult:m&&m.mult>pm?m:null,usedDisc:d||null};
 }
 const snapBadges=()=>{const o={};BADGES.forEach(b=>o[b.id]={p:bprog(b),got:!!state.badges[b.id]});return o};
 function registerCharge(t,vehId){
@@ -512,7 +512,7 @@ function registerCharge(t,vehId){
   const ch={id:state.seq++,day:today(),time:t.time,station:t.station,brand:s.b,fuel:t.fuel,liters:t.liters,amount:pv.amount,vehicle:vehId,rp:pv.rp,promo:pv.promo,full:pv.full,sample:false};
   state.charges.push(ch);state.reading=null;
   if(pv.usedDisc)state.benefits=state.benefits.filter(b=>b!==pv.usedDisc);
-  if(pv.usedMult)state.benefits=state.benefits.filter(b=>b!==pv.usedMult);
+  if(pv.usedMult&&pv.usedMult.until==null)state.benefits=state.benefits.filter(b=>b!==pv.usedMult);
   state.pesos=Math.round((state.pesos-pv.pesosUsed)*100)/100;
   if(pv.gift)state.myRewards.unshift({id:state.seq++,rid:'gift',name:pv.gift,icon:'☕',day:today(),code:'RL-'+(1000+state.seq*7),status:'activo',note:'Obsequio de '+s.name});
   Q.length=0;gain(pv.rp);checkBadges();
@@ -1053,7 +1053,7 @@ function obFinish(){
   const d=ui.ob.d,f=d.vf,acc=state.account;
   const has=vfOk(f);
   state.name=acc.nombre;
-  const fv=has?vfFinal(f):{brand:'Mi vehículo',model:'',year:null,fuel:'regular',use:'personal',tank:45,tankSet:false};
+  const fv=has?vfFinal(f):{brand:'Mi vehículo',model:'',year:null,fuel:'regular',use:'personal',tank:f.tank||45,tankSet:!!f.tankSet};
   state.vehicles=[{id:1,...fv,primary:true,generic:!has}];
   state.brandPref=d.brandPref;state.howCharge=d.howCharge;state.whenCharge=d.whenCharge;state.drive=d.drive;
   state.permAsked=true;state.loc=!!d.perm.loc;Object.keys(state.notif).forEach(k=>state.notif[k]=!!d.perm.notif);
@@ -1285,8 +1285,9 @@ const A={
  otpKey(d){const a=ui.auth;if(d.k==='x')a.otp=a.otp.slice(0,-1);else if(a.otp.length<6){a.otp+=d.k;a.err=''}render(true);if(a.otp.length===6)setTimeout(()=>{if(ui.auth.step==='otp'&&ui.auth.otp.length===6)A.otpDone()},450)},
  otpFill(){ui.auth.otp='123456';render(true);setTimeout(()=>{if(ui.auth.step==='otp')A.otpDone()},450)},
  otpDone(){
-  const a=ui.auth;
+  const a=ui.auth;if(ui.stage!=='auth'||a.step!=='otp')return;
   if(a.otp!=='123456'){a.err='Ese código no coincide. Revísalo o pide uno nuevo.';a.otp='';render(true);return}
+  clearInterval(otpTi);
   if(a.mode==='login'){ui.stage='news';ui.news=0;render(false);return}
   state.account={...a.d};state.name=a.d.nombre.trim();ui.stage='ob';ui.ob=newOb();render(false);
  },
@@ -1296,6 +1297,7 @@ const A={
  },
  /* qr */
  openQR(){openQR()},closeQR(){closeQR()},
+ qrBack(){if(ui.qr){ui.qr.phase='show';ui.qr.sel=null;renderQR()}},
  qrVeh(d){ui.qr.veh=+d.id;ui.qr.tickets=genTickets(ui.qr.veh);renderQR()},
  qrScan(d){
   const q=ui.qr;q.sel=d.t;q.phase='reading';renderQR();
@@ -1368,7 +1370,7 @@ const A={
   else state.vehicles.push({id:state.seq++,...fv,primary:false});
   Q.length=0;checkBadges();closeSheet();save();render(true);toast(e?'Vehículo actualizado':'Vehículo agregado a tu garaje');if(Q.length)setTimeout(flush,400);
  },
- vfModel(d){const f=curVf();f.model=d.v;f.tank=CARS[f.brand][d.v];f.tankSet=false;if(DIESEL.includes(d.v))f.fuel='diesel';afterVf()},
+ vfModel(d){const f=curVf();f.model=d.v;f.tank=CARS[f.brand][d.v];f.tankSet=false;f.fuel=DIESEL.includes(d.v)?'diesel':(f.fuel==='diesel'?'regular':f.fuel);afterVf()},
  vfYear(d){curVf().year=+d.v;afterVf()},
  vfFuel(d){curVf().fuel=d.v;afterVf()},
  vfUse(d){curVf().use=d.v;afterVf()},
@@ -1392,9 +1394,9 @@ const A={
  demoPredict(){const p=pattern(primary().id),r=recommend();pushNotif('predict',{title:'Tu tanque va bajando',body:'Estimamos que te toca cargar '+nextText(p).toLowerCase()+'. '+r.s.name+' tiene '+(r.s.promo?r.s.promo.text.toLowerCase():'buen precio')+'.',route:'discover',sid:r.s.id})},
  demoRecover(){pushNotif('recover',{title:'Te extrañamos en la ruta',body:'Vuelve a cargar y activa 2x Rendipuntos por 7 días.',route:'home'})},
  demoBadge(){const b=REGULAR.filter(x=>!state.badges[x.id]).sort((a,c)=>bprog(c)/c.target-bprog(a)/a.target)[0];if(b)pushNotif('badge',{title:'Estás cerca de una insignia',body:b.n+': llevas '+bprog(b)+' de '+b.target+'. '+b.d,route:'play'})},
- demoRP(){gain(500);save();render(true);toast('+500 RP para probar canjes')},
+ demoRP(){Q.length=0;gain(500);save();render(true);toast('+500 RP para probar canjes');if(Q.length)setTimeout(flush,400)},
  demoReset(){localStorage.removeItem(KEY);location.reload()},
- demoLogout(){state.onboarded=false;state.vehicles=[];ui.stage='auth';ui.auth.step='welcome';ui.auth.otp='';ui.ob=newOb();ui.route='home';save();render(false)}
+ demoLogout(){Q.length=0;ui.full=null;renderFull();if(ui.qr)closeQR();if(ui.sheet)closeSheet();state.onboarded=false;state.vehicles=[];ui.stage='auth';ui.auth.step='welcome';ui.auth.otp='';ui.ob=newOb();ui.route='home';save();render(false)}
 };
 function afterVf(){if(ui.sheet&&ui.sheet.kind==='vehicle')renderSheet();else render(true);updVf()}
 document.addEventListener('click',e=>{
